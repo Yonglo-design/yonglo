@@ -154,4 +154,47 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('contact')) return;
   document.querySelectorAll('.hdr a[href="#contact"], #mobmenu a[href="#contact"]').forEach(a => a.setAttribute('href', (EN ? '/en' : '') + '/contact#contact'));
 });
+
+// Waarschuwing voor nep-e-mails uit naam van Yonglo: kleine melding linksonder (op mobiel boven de knoppenbalk),
+// met een link naar het blogartikel. Wie hem wegklikt, ziet hem 60 dagen niet (onthouden in de browser).
+// Tekst aanpassen? Hier. Niet op het artikel zelf. Weghalen: dit blok verwijderen.
+const SPAM_POST = '/post/hoe-herken-je-spam';
+const SPAM_KEY = 'yl-spam-melding';
+document.addEventListener('DOMContentLoaded', () => {
+  if (here === SPAM_POST) return;
+  try { if (Date.now() - Number(localStorage.getItem(SPAM_KEY) || 0) < 60 * 864e5) return; } catch (e) {}
+  const t = EN
+    ? { label: 'Warning', title: 'Watch out for fake emails', text: 'Scammers are sending emails in Yonglo’s name. We only email from addresses ending in <b>@yonglo.com</b>.', link: 'Read how to recognise fake emails (in Dutch)', close: 'Close warning' }
+    : { label: 'Waarschuwing', title: 'Let op: nep-e-mails', text: 'Oplichters sturen e-mails uit naam van Yonglo. Wij mailen alleen vanaf adressen die eindigen op <b>@yonglo.com</b>.', link: 'Lees hoe je nep-e-mails herkent', close: 'Melding sluiten' };
+  const css = document.createElement('style');
+  css.textContent = `
+.spam-note{position:fixed;left:24px;bottom:24px;z-index:84;width:min(380px,calc(100vw - 48px));display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:16px 14px 16px 16px;border-radius:18px;background:rgba(14,15,26,.94);color:#fff;font:400 14px/1.45 var(--fb);box-shadow:0 16px 40px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transform:translateY(calc(100% + 40px));opacity:0;transition:transform .5s var(--ease),opacity .5s}
+.spam-note.show{transform:none;opacity:1}
+.spam-note .sn-ico{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--glow);color:var(--ink)}
+.spam-note .sn-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.spam-note strong{display:block;font:600 15px/1.3 var(--fh);margin:5px 0 4px}
+.spam-note p{margin:0;color:rgba(255,255,255,.78)}
+.spam-note p b{color:#fff;font-weight:600}
+.spam-note a{display:inline-flex;gap:6px;margin-top:8px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--glow)}
+.spam-note a:hover{text-decoration-color:#fff}
+.spam-note button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.7);background:none;border:0;cursor:pointer;font-size:22px;line-height:1}
+.spam-note button:hover,.spam-note button:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:767px){.spam-note{left:12px;bottom:84px;width:calc(100vw - 24px)}}
+@media (prefers-reduced-motion:reduce){.spam-note{transition:none}}`;
+  document.head.appendChild(css);
+  const box = document.createElement('aside');
+  box.className = 'spam-note';
+  box.setAttribute('role', 'note');
+  box.setAttribute('aria-label', t.label);
+  box.innerHTML = `<span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+<div><strong>${t.title}</strong><p>${t.text}</p><a href="${SPAM_POST}"${EN ? ' hreflang="nl"' : ''}>${t.link} <span aria-hidden="true">→</span></a></div>
+<button type="button" aria-label="${t.close}">×</button>`;
+  box.querySelector('button').addEventListener('click', () => {
+    try { localStorage.setItem(SPAM_KEY, String(Date.now())); } catch (e) {}
+    box.classList.remove('show');
+    setTimeout(() => box.remove(), 500);
+  });
+  document.body.appendChild(box);
+  setTimeout(() => box.classList.add('show'), 1200);
+});
 })();
