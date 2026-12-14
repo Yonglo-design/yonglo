@@ -186,6 +186,8 @@
 /* Projecten */
 .dev-heading { display: flex; gap: 24px; align-items: end; justify-content: space-between; margin-bottom: var(--head-gap); }
 .dev-heading h2 { margin-bottom: 16px; }
+/* De ronde G heeft links wat lucht in het lettertype; iets naar links zodat hij optisch gelijk staat met de tekst eronder. */
+#projecten .dev-heading h2 { margin-left: -.045em; }
 .dev-heading .sub { max-width: 700px; }
 .dev-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .dev-photo {
@@ -225,12 +227,14 @@
 .dev-steps-head .sub { color: #b9bdd1; max-width: 440px; margin-bottom: 36px; }
 .dev-steps .dev-person:hover { color: #a4baff; }
 .dev-steps .dev-person i { color: var(--spark2); }
-.dev-steps-list { --p: 1; --dot: 46px; --rail-end: 64px; position: relative; display: grid; gap: 20px; padding-left: 56px; list-style: none; }
+/* --rail is het midden van de lijn, --dot de hoogte van de eerste stip; de stippen worden daarop gecentreerd. */
+.dev-steps-list { --p: 1; --pad: 56px; --rail: 12px; --size: 20px; --dot: 46px; --rail-end: 64px; position: relative; display: grid; gap: 20px; padding-left: var(--pad); list-style: none; }
 /* De lijn loopt van de eerste tot de laatste stip en vult zich tijdens het scrollen. */
 .dev-steps-list::before, .dev-steps-list::after {
   content: "";
   position: absolute;
-  left: 11px;
+  z-index: 0;
+  left: calc(var(--rail) - 1px);
   top: var(--dot);
   bottom: var(--rail-end);
   width: 2px;
@@ -242,8 +246,10 @@
   transform: scaleY(var(--p));
   transform-origin: 0 0;
 }
+/* Elke stap ligt in een eigen laag boven de lijn, zodat de lijn altijd onder de stippen doorloopt. */
 .dev-steps-list > li {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 210px;
   gap: 28px;
@@ -252,16 +258,19 @@
   border: 1px solid var(--line-d);
   border-radius: var(--r);
   background: #ffffff06;
-  transition: background .5s, border-color .5s, opacity .5s;
+  transition: background .5s, border-color .5s;
 }
+.dev-steps-list > li > * { transition: opacity .5s; }
 .dev-steps-list > li::before {
   content: "";
   position: absolute;
   z-index: 1;
-  left: -55px;
-  top: calc(var(--dot) - 10px);
-  width: 20px;
-  height: 20px;
+  box-sizing: border-box;
+  /* Gemeten vanaf binnen de rand (1px) van de kaart. */
+  left: calc(var(--rail) - var(--pad) - 1px - var(--size) / 2);
+  top: calc(var(--dot) - 1px - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
   background: var(--ink);
   border: 2px solid #ffffff40;
@@ -270,7 +279,7 @@
 .dev-steps-list:not(.is-live) > li::before, .dev-steps-list > li.on::before { background: var(--spark); border-color: var(--spark2); }
 .dev-steps-list > li.on::before { transform: scale(1.15); box-shadow: 0 0 0 7px #325ffc33, 0 0 24px #325ffcaa; }
 .dev-steps-list > li.on { background: #ffffff0c; border-color: #a1b3ff4d; }
-.dev-steps-list.is-live > li:not(.on) { opacity: .5; }
+.dev-steps-list.is-live > li:not(.on) > * { opacity: .5; }
 .dev-step-n { display: block; margin-bottom: 10px; color: var(--glow); font: 500 15px var(--code); }
 .dev-steps-list h3 { margin-bottom: 8px; }
 .dev-steps-list p { color: #b9bdd1; font-size: 16px; }
@@ -329,10 +338,8 @@
   .dev-steps-head { position: static; }
 }
 @media (max-width: 767px) {
-  .dev-steps-list { --dot: 34px; padding-left: 34px; gap: 16px; }
-  .dev-steps-list::before, .dev-steps-list::after { left: 7px; }
+  .dev-steps-list { --pad: 34px; --rail: 8px; --size: 16px; --dot: 34px; gap: 16px; }
   .dev-steps-list > li { grid-template-columns: 1fr; gap: 20px; padding: 22px 20px; }
-  .dev-steps-list > li::before { left: -34px; top: calc(var(--dot) - 8px); width: 16px; height: 16px; }
   .dev-step-art { max-width: 300px; }
 }
 
