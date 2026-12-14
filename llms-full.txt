@@ -853,13 +853,11 @@ URL: https://www.yonglo.com/development
 
 Maatwerk zonder grenzen. Yonglo Development bouwt maatwerk functionaliteit, software, API-koppelingen en apps bovenop Wix: veilig, schaalbaar en snel opgeleverd.
 
-Yonglo Development
-
 #### Maatwerk zonder grenzen. Precies wat je nodig hebt.
 
 Heb je een idee dat standaard niet mogelijk is? Wij bouwen maatwerk functionaliteit, slimme koppelingen en complete platformen bovenop Wix.
 
-Wil je meer info? → Bekijk ons werk
+Wil je meer info? Bekijk ons werk
 
 - Wix Expert Developers
 
@@ -893,37 +891,46 @@ Wij bouwen maatwerk API-koppelingen tussen Wix en de systemen die je al gebruikt
 
 Wix vormt de basis. Yonglo Development bouwt de verbindingen die jouw website verder brengen.
 
+Mollie
+Betalingen
+
+HubSpot
+CRM
+
+Moneybird
+Boekhouding
+
 ##### Gerealiseerde maatwerkprojecten.
 
 Een selectie van projecten waarin Yonglo Development slimme websites, platforms en automatiseringen heeft gebouwd.
-
-Vers honden- & kattenvoer op abonnementsbasis
-
-###### Pawy.ch
 
 1000+bestellingen per week
 
 2.157.369requests per week
 
+###### Pawy.ch
+
+Vers honden- & kattenvoer op abonnementsbasis
+
 Voor Pawy bouwden we het volledige platform vanaf de basis. Het systeem berekent per huisdier de juiste portie en automatiseert abonnementen, betalingen en bezorging.
-
-Online boekingssysteem voor woningfotografen
-
-###### Woningperspectief.nl
 
 44fotografen
 
 140+boekingen per week
 
+###### Woningperspectief.nl
+
+Online boekingssysteem voor woningfotografen
+
 Klanten plannen zelf hun fotosessie in. Met koppelingen naar de agenda's van fotografen en Asana, en een klantdashboard waarin alle media via Dropbox klaarstaan.
-
-Airco verkoop en installatie
-
-###### Aircovooru.nl
 
 175Hubo vestigingen
 
 25installateurs
+
+###### Aircovooru.nl
+
+Airco verkoop en installatie
 
 Voor Aircovooru ontwikkelden we een geautomatiseerd verkoop- en installatieproces. Een slimme adviestool stelt direct een passende offerte op.
 
@@ -947,13 +954,9 @@ We bouwen, testen en integreren de functionaliteit in jouw website.
 
 We lanceren en blijven beschikbaar voor support en doorontwikkeling.
 
-Apps & extra functionaliteiten
-
 ##### Haal meer uit je website met slimme apps.
 
 Breid je Wix website uit met apps en extra functionaliteiten. Via de Wix App Market en met onze eigen Yonglo-apps voeg je precies toe wat jouw website nodig heeft, perfect ingericht en gekoppeld.
-
-Smart Cookie app
 
 ##### Voldoe moeiteloos aan GDPR- en privacyregels.
 
