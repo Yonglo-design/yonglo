@@ -194,7 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
     box.classList.remove('show');
     setTimeout(() => box.remove(), 500);
   });
-  document.body.appendChild(box);
+  // Een pagina kan de melding bij de contactgegevens plaatsen in plaats van boven de inhoud.
+  (document.querySelector('[data-spam-note]') || document.body).appendChild(box);
   setTimeout(() => box.classList.add('show'), 1200);
 });
 })();
