@@ -14,9 +14,10 @@
 <link rel="stylesheet" href="/assets/footer.css">
 <link rel="stylesheet" href="/assets/page.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Development","serviceType":"Custom Wix development, API integrations and Wix apps","provider":{"@type":"ProfessionalService","name":"Yonglo","url":"https://www.yonglo.com"},"areaServed":["NL","BE"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.yonglo.com/"},{"@type":"ListItem","position":2,"name":"Development","item":"https://www.yonglo.com/en/development"}]}]}</script>
+<link rel="stylesheet" href="/assets/development.css">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Yonglo for AI assistants (llms.txt)">
 </head>
-<body class="page-sub">
+<body class="page-sub dev-b">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 
@@ -26,28 +27,50 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero sub-hero dark">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <nav class="crumbs rv" aria-label="Breadcrumb"><a href="/en">Home</a><span>/</span><a href="/en#diensten">Services</a><span>/</span><b>Development</b></nav>
-      <p class="eyebrow rv">Yonglo Development</p>
-      <h1 class="split">Custom work without limits. <em>Exactly</em> what you need.</h1>
-      <p class="lead rv" style="--d:.5s">Have an idea that isn't possible out of the box? We build custom functionality, smart integrations and complete platforms on top of Wix.</p>
-      <div class="hero-btns rv" style="--d:.65s">
-        <a href="#contact" class="btn btn-primary">Want more info? <i class="arr">→</i></a> <a href="/en/portfolio" class="btn btn-ghost">See our work</a>
+<section class="hero dev-hero dark">
+  <div class="wrap">
+    <div class="dev-intro">
+      <div class="dev-copy">
+        <h1>Custom work without limits. <em>Exactly</em> what you need.</h1>
+        <p class="lead">Have an idea that isn't possible out of the box? We build custom functionality, smart integrations and complete platforms on top of Wix.</p>
+        <div class="dev-actions">
+          <a href="#contact" class="btn btn-primary">Want more info? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> <a href="#projecten" class="btn btn-ghost">See our work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <ul class="hero-ticks"><li>Wix Expert Developers</li><li>Secure &amp; scalable</li><li>Fast turnaround</li></ul>
       </div>
-      <ul class="hero-ticks rv" style="--d:.8s"><li>Wix Expert Developers</li><li>Secure &amp; scalable</li><li>Fast turnaround</li></ul>
+      <div class="dev-art">
+        <img src="/assets/hero/development-stack.webp" width="1280" height="1080" fetchpriority="high" alt="">
+        <canvas hidden tabindex="0" role="img" aria-label="3D model of three glass plates. Drag or use the arrow keys to rotate."></canvas>
+        <svg viewBox="0 0 640 540" fill="none" aria-hidden="true" translate="no">
+          <path class="dev-crosses" d="M94 69h12m-6-6v12m453 215h12m-6-6v12M96 433h12m-6-6v12m325 35h12m-6-6v12"/>
+          <g class="dev-trace">
+            <path d="M461 126L491 68H552"/>
+            <circle cx="461" cy="126" r="4"/>
+            <text x="498" y="56">Frontend</text>
+          </g>
+          <g class="dev-trace">
+            <path d="M169 265L116 299H42"/>
+            <circle cx="169" cy="265" r="4"/>
+            <text x="42" y="287">API</text>
+          </g>
+          <g class="dev-trace">
+            <path d="M462 378L524 429H598"/>
+            <circle cx="462" cy="378" r="4"/>
+            <text x="530" y="417">Backend</text>
+          </g>
+        </svg>
+      </div>
     </div>
-    <div class="build dev-wrap" aria-hidden="true">
-      <div class="code-win">
-        <div class="bar"><i></i><i></i><i></i><span class="url">backend/integration.web.js</span></div>
-        <pre class="cw-code"><span style="--l:0"><em class="k">import</em> { orders } <em class="k">from</em> <em class="s">'wix-ecom-backend'</em>;</span><span style="--l:1"><em class="k">import</em> { crm } <em class="k">from</em> <em class="s">'./api/crm'</em>;</span><span style="--l:2">&nbsp;</span><span style="--l:3"><em class="k">export async function</em> <em class="f">syncOrder</em>(id) {</span><span style="--l:4"> <em class="k">const</em> order = <em class="k">await</em> orders.<em class="f">getOrder</em>(id);</span><span style="--l:5"> <em class="k">await</em> crm.<em class="f">push</em>(order);</span><span style="--l:6"> <em class="c">// customer + invoice linked ✓</em></span><span style="--l:7">}</span></pre>
-        <div class="cw-term"><span>›</span> deploy <b>✓ Live in 2.4s</b></div>
+    <div class="dev-clients">
+      <div>
+        <img src="/assets/logos/aircovooru.png" alt="Aircovooru" width="134" height="30">
+        <img src="/assets/logos/pawy.png" alt="Pawy" width="105" height="38">
+        <img src="/assets/logos/hornbach.png" alt="Hornbach" width="155" height="30">
+        <img src="/assets/logos/fronteer.png" alt="Fronteer" width="130" height="30">
+        <img src="/assets/logos/hubo.png" alt="Hubo" width="76" height="52">
+        <img src="/assets/logos/woning-perspectief.png" alt="Woningperspectief" width="136" height="38">
+        <img src="/assets/logos/naturalis.png" alt="Naturalis" width="100" height="52">
       </div>
-      <span class="chip c1">⚡ Custom Velo</span>
-      <span class="chip c2">⇄ API integrations</span>
-      <span class="chip c3">✓ Secure &amp; scalable</span>
     </div>
   </div>
 </section>
@@ -86,76 +109,116 @@
   </div>
 </section>
 
-<!-- API -->
-<section class="dark wixspec">
-  <div class="wrap wixspec-grid">
+<!-- KOPPELINGEN -->
+<section class="dark dev-api">
+  <div class="wrap dev-cols">
     <div>
-      <h2 class="rv">More possibilities with smart <em>API integrations</em>.</h2>
-      <p class="rv dim">We build custom API integrations between Wix and the systems you already use, such as your CRM, accounting software, inventory management, booking system or payment solution. Your data flows through automatically and you never have to enter anything twice.</p>
-      <p class="rv api-close">Wix is the foundation. Yonglo Development builds the connections that take your website further.</p>
-      <div class="hero-btns rv">
-        <a href="/en/api" class="btn btn-primary">More information <i class="arr">→</i></a>
-      </div>
+      <h2>More possibilities with smart <em>API integrations</em>.</h2>
+      <p class="lead">We build custom API integrations between Wix and the systems you already use, such as your CRM, accounting software, inventory management, booking system or payment solution. Your data flows through automatically and you never have to enter anything twice.</p>
+      <p class="api-close">Wix is the foundation. Yonglo Development builds the connections that take your website further.</p>
+      <a href="/en/api" class="btn btn-primary">More information <i class="arr">→</i></a>
     </div>
-    <div class="hub rv" aria-hidden="true">
-      <svg class="hub-lines" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="95"/></svg>
-      <div class="hub-core"><svg class="hub-wix" viewBox="0 0 133.9 58" role="img" aria-label="Wix"><path d="M61.1,6.3c-2.1,1.8-2.7,4.8-2.7,4.8l-6.9,26.7l-5.7-21.9c-0.6-2.3-1.6-5.2-3.2-7.1c-2-2.5-6.2-2.6-6.6-2.6c-0.4,0-4.6,0.2-6.6,2.6c-1.6,1.9-2.6,4.8-3.2,7.1l-5.7,21.9l-6.9-26.7c0,0-0.6-2.9-2.7-4.8C7.5,3.4,2.5,4,2.5,4l13.2,50c0,0,4.4,0.3,6.5-0.8c2.9-1.5,4.2-2.6,6-9.4c1.5-6.1,5.9-23.9,6.3-25.1c0.2-0.6,0.5-2.1,1.6-2.1c1.1,0,1.4,1.5,1.6,2.1c0.4,1.3,4.7,19.1,6.3,25.1c1.7,6.8,3.1,7.9,6,9.4c2.2,1.1,6.5,0.8,6.5,0.8L69.5,4C69.5,4,64.5,3.4,61.1,6.3z"/><path d="M81.7,4.6C81.7,4.6,81.7,4.6,81.7,4.6c0-0.2,0-0.4,0-0.7c0,0-3.5-0.1-5.5,0.9c-2,1-3,2.7-3.4,6.3c-0.1,0.4-0.1,0.8-0.1,1.2v8.2v2.6v0.1v0.6v30c0,0,3.3,0.4,5.5-0.7c2.8-1.4,3.5-2.8,3.5-9V14l0,0V4.6z"/><path d="M114.7,29.1l16.8-24.9c0,0-7.1-1.2-10.6,2c-2.2,2-4.7,5.7-4.7,5.7l-6.2,8.9c-0.3,0.5-0.7,1-1.3,1s-1-0.5-1.3-1l-6.2-8.9c0,0-2.5-3.7-4.7-5.7c-3.5-3.2-10.6-2-10.6-2l16.8,24.9L85.8,53.9c0,0,7.4,0.9,10.9-2.3c2.2-2,4.4-5.4,4.4-5.4l6.2-8.9c0.3-0.5,0.7-1,1.3-1s1,0.5,1.3,1l6.2,8.9c0,0,2.3,3.3,4.5,5.4c3.5,3.2,10.7,2.3,10.7,2.3L114.7,29.1z"/></svg><span>your website</span></div>
-      <span class="node" style="--a:0deg">CRM</span>
-      <span class="node" style="--a:60deg">Accounting</span>
-      <span class="node" style="--a:120deg">Inventory</span>
-      <span class="node" style="--a:180deg">Bookings</span>
-      <span class="node" style="--a:240deg">Payments</span>
-      <span class="node" style="--a:300deg">Realworks</span>
+    <div class="dev-flow">
+      <div class="dev-source">
+        <svg viewBox="0 0 133.9 58" role="img" aria-label="Wix"><path d="M61.1,6.3c-2.1,1.8-2.7,4.8-2.7,4.8l-6.9,26.7l-5.7-21.9c-0.6-2.3-1.6-5.2-3.2-7.1c-2-2.5-6.2-2.6-6.6-2.6c-0.4,0-4.6,0.2-6.6,2.6c-1.6,1.9-2.6,4.8-3.2,7.1l-5.7,21.9l-6.9-26.7c0,0-0.6-2.9-2.7-4.8C7.5,3.4,2.5,4,2.5,4l13.2,50c0,0,4.4,0.3,6.5-0.8c2.9-1.5,4.2-2.6,6-9.4c1.5-6.1,5.9-23.9,6.3-25.1c0.2-0.6,0.5-2.1,1.6-2.1c1.1,0,1.4,1.5,1.6,2.1c0.4,1.3,4.7,19.1,6.3,25.1c1.7,6.8,3.1,7.9,6,9.4c2.2,1.1,6.5,0.8,6.5,0.8L69.5,4C69.5,4,64.5,3.4,61.1,6.3z"/><path d="M81.7,4.6C81.7,4.6,81.7,4.6,81.7,4.6c0-0.2,0-0.4,0-0.7c0,0-3.5-0.1-5.5,0.9c-2,1-3,2.7-3.4,6.3c-0.1,0.4-0.1,0.8-0.1,1.2v8.2v2.6v0.1v0.6v30c0,0,3.3,0.4,5.5-0.7c2.8-1.4,3.5-2.8,3.5-9V14l0,0V4.6z"/><path d="M114.7,29.1l16.8-24.9c0,0-7.1-1.2-10.6,2c-2.2,2-4.7,5.7-4.7,5.7l-6.2,8.9c-0.3,0.5-0.7,1-1.3,1s-1-0.5-1.3-1l-6.2-8.9c0,0-2.5-3.7-4.7-5.7c-3.5-3.2-10.6-2-10.6-2l16.8,24.9L85.8,53.9c0,0,7.4,0.9,10.9-2.3c2.2-2,4.4-5.4,4.4-5.4l6.2-8.9c0.3-0.5,0.7-1,1.3-1s1,0.5,1.3,1l6.2,8.9c0,0,2.3,3.3,4.5,5.4c3.5,3.2,10.7,2.3,10.7,2.3L114.7,29.1z"/></svg>
+      </div>
+      <svg class="dev-wires" viewBox="0 0 200 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path id="branches" d="M0 100H40C110 100 80 0 150 0H200M0 100H200M0 100H40C110 100 80 200 150 200H200"/>
+        <use href="#branches"/>
+      </svg>
+      <div class="dev-destinations">
+        <a href="/en/wix-koppeling/mollie"><img src="/assets/integraties/mollie.webp" alt="" width="48" height="48" loading="lazy"><div><b translate="no">Mollie</b><p>Payments</p></div></a>
+        <a href="/en/wix-koppeling/hubspot"><img src="/assets/integraties/hubspot.webp" alt="" width="48" height="48" loading="lazy"><div><b translate="no">HubSpot</b><p>CRM</p></div></a>
+        <a href="/en/wix-koppeling/moneybird"><img src="/assets/integraties/moneybird.webp" alt="" width="48" height="48" loading="lazy"><div><b translate="no">Moneybird</b><p>Accounting</p></div></a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CASES -->
-<section class="light plats">
+<!-- PROJECTEN -->
+<section class="light" id="projecten">
   <div class="wrap">
-    <div class="sec-head split-head">
+    <div class="dev-heading">
       <div>
-        <h2 class="rv">Completed <em>custom</em> projects.</h2>
+        <h2>Completed <em>custom</em> projects.</h2>
+        <p class="sub">A selection of projects in which Yonglo Development built smart websites, platforms and automations.</p>
       </div>
-      <div class="rv sub" style="--d:.1s"><p>A selection of projects in which Yonglo Development built smart websites, platforms and automations.</p><a href="/en/portfolio" class="btn btn-dark" style="margin-top:20px">View portfolio <i class="arr">→</i></a></div>
+      <a class="btn btn-dark" href="/en/portfolio">View portfolio <i class="arr">→</i></a>
     </div>
-    <div class="plat-grid">
-      <article class="plat dcase rv spot" style="--d:0.00s">
-        <span class="plat-tag">Fresh dog &amp; cat food by subscription</span>
+    <div class="dev-projects">
+      <a href="/en/project/pawy">
+        <div class="dev-photo">
+          <img src="/assets/development/pawy.webp" width="900" height="640" loading="lazy" alt="">
+          <div class="dev-stats"><div><b>1000+</b><span>orders per week</span></div><div><b>2,157,369</b><span>requests per week</span></div></div>
+        </div>
         <h3>Pawy.ch</h3>
-        <div class="dc-stats"><div><b>1000+</b><span>orders per week</span></div><div><b>2,157,369</b><span>requests per week</span></div></div>
+        <p class="dev-caption">Fresh dog &amp; cat food by subscription</p>
         <p>For Pawy we built the entire platform from the ground up. The system calculates the right portion for each pet and automates subscriptions, payments and delivery.</p>
-      </article>
-      <article class="plat dcase rv spot" style="--d:0.08s">
-        <span class="plat-tag">Online booking system for property photographers</span>
+      </a>
+      <a href="/en/project/woningperspectief">
+        <div class="dev-photo">
+          <img src="/assets/development/woningperspectief.webp" width="900" height="640" loading="lazy" alt="">
+          <div class="dev-stats"><div><b>44</b><span>photographers</span></div><div><b>140+</b><span>bookings per week</span></div></div>
+        </div>
         <h3>Woningperspectief.nl</h3>
-        <div class="dc-stats"><div><b>44</b><span>photographers</span></div><div><b>140+</b><span>bookings per week</span></div></div>
+        <p class="dev-caption">Online booking system for property photographers</p>
         <p>Customers schedule their own photo shoot. With connections to the photographers' calendars and Asana, and a customer dashboard where all media is ready via Dropbox.</p>
-      </article>
-      <article class="plat dcase rv spot" style="--d:0.16s">
-        <span class="plat-tag">Air conditioning sales and installation</span>
+      </a>
+      <a href="/en/project/aircovooru">
+        <div class="dev-photo">
+          <img src="/assets/development/aircovooru.webp" width="900" height="640" loading="lazy" alt="">
+          <div class="dev-stats"><div><b>175</b><span>Hubo stores</span></div><div><b>25</b><span>installers</span></div></div>
+        </div>
         <h3>Aircovooru.nl</h3>
-        <div class="dc-stats"><div><b>175</b><span>Hubo stores</span></div><div><b>25</b><span>installers</span></div></div>
+        <p class="dev-caption">Air conditioning sales and installation</p>
         <p>For Aircovooru we developed an automated sales and installation process. A smart advice tool instantly prepares a suitable quote.</p>
-      </article>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- WERKWIJZE -->
-<section class="why dark">
-  <div class="blob b3"></div>
-  <div class="wrap why-grid">
-    <div class="why-sticky">
-      <h2 class="rv">From idea to <em>working</em> solution.</h2>
-      <p class="rv seo-p">A clear process with short lines of communication and full transparency.</p>
-      <a href="#contact" class="btn btn-primary rv">Book a meeting <i class="arr">→</i></a>
+<section class="dark dev-steps" id="werkwijze">
+  <div class="wrap dev-steps-grid">
+    <div class="dev-steps-head">
+      <h2>From idea to <em>working</em> solution.</h2>
+      <p class="sub">A clear process with short lines of communication and full transparency.</p>
+      <a class="dev-person" href="#contact">
+        <img src="/assets/joris.webp" alt="" width="50" height="50" loading="lazy"> <span>Book a meeting <i class="arr">→</i></span>
+      </a>
     </div>
-    <ol class="why-list">
-      <li class="rv"><span>01</span><div><h3>Introduction</h3><p>We get to know your business, goals and challenges.</p></div></li>
-      <li class="rv"><span>02</span><div><h3>Analysis &amp; plan</h3><p>We translate your idea into a technical solution and a plan of action.</p></div></li>
-      <li class="rv"><span>03</span><div><h3>Development</h3><p>We build, test and integrate the functionality into your website.</p></div></li>
-      <li class="rv"><span>04</span><div><h3>Launch &amp; support</h3><p>We launch and remain available for support and further development.</p></div></li>
+    <ol class="dev-steps-list">
+      <li>
+        <div><span class="dev-step-n">01</span><h3>Introduction</h3><p>We get to know your business, goals and challenges.</p></div>
+        <div class="dev-step-art dev-chat" aria-hidden="true">
+          <div><span><i style="--w:78%"></i><i style="--w:52%"></i></span></div>
+          <div><span><i style="--w:64%"></i><i style="--w:86%"></i></span></div>
+          <div><span class="dev-typing"><b></b><b></b><b></b></span></div>
+        </div>
+      </li>
+      <li>
+        <div><span class="dev-step-n">02</span><h3>Analysis &amp; plan</h3><p>We translate your idea into a technical solution and a plan of action.</p></div>
+        <div class="dev-step-art dev-plan" aria-hidden="true" translate="no">
+          <span>Wix</span><i></i><span>API</span><i></i><span>CRM</span>
+          <ul><li style="--w:70%"></li><li style="--w:88%"></li><li style="--w:56%"></li></ul>
+        </div>
+      </li>
+      <li>
+        <div><span class="dev-step-n">03</span><h3>Development</h3><p>We build, test and integrate the functionality into your website.</p></div>
+        <div class="dev-step-art dev-code" aria-hidden="true" translate="no">
+          <div><b>const</b> order =</div>
+          <div class="dev-indent"><b>await</b> wix.<em>order</em>(id);</div>
+          <div><b>await</b> crm.<em>sync</em>(order);</div>
+          <div><i></i></div>
+        </div>
+      </li>
+      <li>
+        <div><span class="dev-step-n">04</span><h3>Launch &amp; support</h3><p>We launch and remain available for support and further development.</p></div>
+        <div class="dev-step-art dev-live" aria-hidden="true" translate="no">
+          <span>Live</span>
+          <svg viewBox="0 0 200 64" fill="none"><path class="dev-live-area" d="M0 54 26 48 52 51 78 38 104 41 130 27 156 30 182 14 200 10V64H0Z"/><path class="dev-live-line" d="M0 54 26 48 52 51 78 38 104 41 130 27 156 30 182 14 200 10"/></svg>
+        </div>
+      </li>
     </ol>
   </div>
 </section>
@@ -165,14 +228,12 @@
   <div class="wrap duo-grid">
     <a href="#contact" class="duo-card rv spot">
       <div class="duo-vis apps-vis" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>+</b></div>
-      <p class="eyebrow">Apps &amp; extra functionality</p>
       <h2>Get more out of your website with smart apps.</h2>
       <p>Extend your Wix website with apps and extra functionality. Through the Wix App Market and our own Yonglo apps you add exactly what your website needs, perfectly set up and connected.</p>
       <span class="btn btn-dark">I'm interested <i class="arr">→</i></span>
     </a>
-    <a href="https://www.wix.com/app-market/search-result?query=smart%20cookie" target="_blank" rel="noopener" class="duo-card dark-card rv spot" style="--d:.1s">
+    <a href="https://www.wix.com/app-market/smart-cookie-popup" target="_blank" rel="noopener" class="duo-card dark-card rv spot" style="--d:.1s">
       <div class="duo-vis cookie-vis" aria-hidden="true"><div class="ck"><b>🍪 We use cookies</b><span></span><span class="s2"></span><div><i>Decline</i><i class="ok">Accept</i></div></div></div>
-      <p class="eyebrow">Smart Cookie app</p>
       <h2>Comply with GDPR and privacy rules effortlessly.</h2>
       <p>With Yonglo's Smart Cookie app your Wix website complies with the right GDPR and privacy rules. Multilingual, easy to install via the Wix App Market and instantly ready for your cookie and privacy notices.</p>
       <span class="btn btn-light">Download the app <i class="arr">→</i></span>
@@ -190,6 +251,7 @@
       <div class="direct rv">
         <a href="mailto:contact@yonglo.com" class="dline copy" data-copy="contact@yonglo.com"><span>Email</span><b>contact@yonglo.com</b></a> <a href="tel:+31852033223" class="dline"><span>Phone</span><b>+31 85 20 33 223</b></a> <a href="https://wa.me/31638148565" class="dline" target="_blank" rel="noopener"><span>WhatsApp</span><b>Message us directly</b></a>
       </div>
+      <div data-spam-note></div>
     </div>
     <form class="cform rv" data-subject="Development: aanvraag via yonglo.com">
       <fieldset class="chips">
@@ -217,7 +279,7 @@
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script src="/assets/app.js?v=4" defer></script>
+<script type="module" src="/assets/development.js"></script>
 <script src="/assets/footer.js" defer></script>
-<script src="/assets/page.js" defer></script>
 </body>
 </html>

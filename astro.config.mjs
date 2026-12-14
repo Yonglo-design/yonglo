@@ -20,7 +20,7 @@ const KOPVOET = kopVoet();
 // Adressen van de oude Wix-site www.yonglo.com die nu een andere naam hebben (blijvende doorverwijzing).
 const OUDE_ADRESSEN = {
   "/expertise": "/", "/service": "/", "/wix-studio": "/wix",
-  "/wix-development": "/development", "/wix-optimaal": "/optimaal", "/wix-seo": "/seo", "/wix-blog-schrijven": "/seo",
+  "/wix-development": "/development", "/development-b": "/development", "/en/development-b": "/en/development", "/wix-optimaal": "/optimaal", "/wix-seo": "/seo", "/wix-blog-schrijven": "/seo",
   "/wix-webshop": "/ecommerce", "/wix-koppelingen": "/api",
   // losse oude pagina's
   "/algemene-voorwaarden": "/voorwaarden", "/privacy": "/privacybeleid", "/faq": "/contact#faq", "/goede-vraag": "/contact",
