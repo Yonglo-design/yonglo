@@ -22,7 +22,7 @@ const tags = post ? (post.seoData?.tags || []).filter((t: any) => !t.disabled) :
 const seoMeta = (key: string) => tags.find((t: any) => t.type === "meta" && (t.props?.name === key || t.props?.property === key))?.props?.content || "";
 const customTitle = clean(tags.find((t: any) => t.type === "title")?.children || "");
 const baseTitle = post ? customTitle || post.title : T("Bericht niet gevonden", "Article not found");
-const docTitle = baseTitle.length <= 56 ? `${baseTitle} | Yonglo` : baseTitle;
+const docTitle = !/\|\s*Yonglo$/i.test(baseTitle) && baseTitle.length <= 56 ? `${baseTitle} | Yonglo` : baseTitle;
 const desc = post ? trimTo(seoMeta("description") || post.excerpt || post.title, 158) : "";
 const ogImg = post?.cover ? wixImg(post.cover.id, 1200, 630) : "";
 const published = post?.firstPublishedDate;
