@@ -59,7 +59,7 @@ Precies daar komt een custom MCP-server in beeld.
 
 Voor Pawy, een Zwitserse aanbieder van vers, geportioneerd honden- en kattenvoer op abonnementsbasis, zijn wij de vaste developmentpartner.
 
-Klanten bij Pawy hebben abonnementen per huisdier, met eigen recepten, portiegroottes, bezorgritmes, add-ons, facturen en leveringen via vervoerder Planzer (inclusief een “vóór 13:00”-optie).
+Klanten bij Pawy hebben abonnementen per huisdier, met eigen recepten, portiegroottes, bezorgritmes, add-ons, facturen en leveringen via een externe vervoerder (inclusief een “vóór 13:00”-optie).
 
 ###### Waarom een MCP als er al een goed dashboard én een chat-AI zijn?
 
