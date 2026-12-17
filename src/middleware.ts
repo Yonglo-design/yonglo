@@ -34,7 +34,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const naam = path.replace(/^\/|\/$/g, "");
   const pagina = naam === "" || naam === "en" || PAGINAS.includes(naam) || (naam.startsWith("en/") && PAGINAS_EN.includes(naam.slice(3)));
   // Ook elke 404 (src/pages/404.astro toont dan 404.html): die heeft zijn eigen titel.
-  const opruimen = pagina || response.status === 404 || path.startsWith("/post/") || /^(\/en)?\/(project|wix-koppeling)\//.test(path) || /^\/(help-docs|wix-website|wix-websites|wix-expert|wix-design-development)(\/|$)/.test(path);
+  const opruimen = pagina || response.status === 404 || /^(\/en)?\/(post|project|wix-koppeling)\//.test(path) || /^\/(help-docs|wix-website|wix-websites|wix-expert|wix-design-development)(\/|$)/.test(path);
 
   const html = await response.text();
   // Alleen opruimen als de eigen tags er staan, of op een eigen foutpagina (die heeft een eigen titel).

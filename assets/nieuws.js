@@ -1,6 +1,6 @@
 // Nieuwspagina: berichten live uit Wix Blog (nieuwe berichten staan er meteen op) + filteren op onderwerp.
 // De berichten die al in de HTML staan blijven zichtbaar als Wix (even) niet bereikbaar is.
-import { fetchPosts, card, CAT_ORDER, esc, wixImg, setJsonLd, catLabel } from "./blog.js";
+import { fetchPosts, card, postUrl, CAT_ORDER, esc, wixImg, setJsonLd, catLabel } from "./blog.js";
 
 const EN = document.documentElement.lang === "en"; // Engelse website (/en/nieuws)
 
@@ -33,15 +33,21 @@ async function load() {
   if (!wrap) return;
   let posts;
   try { posts = await fetchPosts(); } catch (err) { console.warn("Nieuws: Wix Blog niet bereikbaar, vaste lijst blijft staan.", err); return; }
-  if (!posts.length) return;
+  if (!posts.length) {
+    if (EN) wrap.innerHTML = `<p class="lead">Our first English articles are coming soon. In the meantime, you can <a href="/nieuws" hreflang="nl">browse our Dutch blog</a>.</p>`;
+    return;
+  }
   const active = document.querySelector(".nw-chip.on")?.dataset.f || "Alles";
   const cats = CAT_ORDER.filter((c) => posts.some((p) => p.cat === c))
     .concat([...new Set(posts.map((p) => p.cat))].filter((c) => !CAT_ORDER.includes(c)));
   const [first, ...rest] = posts;
+  const bar = cats.length > 1
+    ? `<div class="nw-bar rv in" role="group" aria-label="${EN ? "Filter by topic" : "Filter op onderwerp"}">${["Alles", ...cats].map((c) => `<button type="button" class="nw-chip" data-f="${esc(c)}" aria-pressed="false">${esc(c === "Alles" && EN ? "All" : catLabel(c))}</button>`).join("")}</div>`
+    : "";
   wrap.innerHTML = `${card(first, 0, { feat: true, h: "h2" })}
-    <div class="nw-bar rv in" role="group" aria-label="${EN ? "Filter by topic" : "Filter op onderwerp"}">${["Alles", ...cats].map((c) => `<button type="button" class="nw-chip" data-f="${esc(c)}" aria-pressed="false">${esc(c === "Alles" && EN ? "All" : catLabel(c))}</button>`).join("")}</div>
-    <div class="nw-grid">${rest.map((p, i) => card(p, i)).join("")}</div>`;
-  applyFilter(cats.includes(active) ? active : "Alles");
+    ${bar}
+    ${rest.length ? `<div class="nw-grid">${rest.map((p, i) => card(p, i)).join("")}</div>` : ""}`;
+  if (cats.length > 1) applyFilter(cats.includes(active) ? active : "Alles");
   reveal(wrap);
 
   // Structured data met de actuele lijst berichten.
@@ -52,12 +58,12 @@ async function load() {
     "@id": `${SITE}${EN ? "/en" : ""}/nieuws#blog`,
     name: EN ? "Yonglo news" : "Yonglo nieuws",
     url: `${SITE}${EN ? "/en" : ""}/nieuws`,
-    inLanguage: "nl-NL",
+    inLanguage: EN ? "en" : "nl-NL",
     publisher: { "@type": "Organization", "@id": "https://www.yonglo.com/#organization", name: "Yonglo", url: "https://www.yonglo.com" },
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting",
       headline: p.title.slice(0, 110),
-      url: `${SITE}/post/${encodeURIComponent(p.slug)}`,
+      url: `${SITE}${postUrl(p)}`,
       datePublished: p.firstPublishedDate,
       dateModified: p.lastPublishedDate || p.firstPublishedDate,
       ...(p.cover ? { image: wixImg(p.cover.id, 1200, 630) } : {}),

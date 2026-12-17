@@ -2,7 +2,7 @@
 
 > Yonglo is een Nederlands webbureau en erkend Wix Partner (5 sterren) met meer dan 18 jaar ervaring en 750+ gebouwde Wix-websites, vooral voor het MKB. Yonglo doet webdesign in Wix en Wix Studio, webshops (eCommerce, Mollie-partner), maatwerk development en API-koppelingen, concept en branding, SEO en GEO (vindbaarheid in Google en in AI-zoekmachines) en AI-oplossingen. Studio's in Eindhoven en Haarlem. Slogan: "Think Wix, think Yonglo".
 
-Alle tekst van https://www.yonglo.com: 18 pagina's, 52 projecten, 35 koppelingen, 33 blogberichten en 10 help-artikelen. Per onderwerp staat dezelfde tekst ook in kleinere bestanden: llms-projecten.txt, llms-paginas.txt, llms-koppelingen.txt, llms-blog.txt, llms-blog-2.txt, llms-blog-3.txt, llms-helpdocs.txt (bijgewerkt op 2026-12-14). Overzicht met links: https://www.yonglo.com/llms.txt. Contact en offerte: https://www.yonglo.com/contact.
+Alle tekst van https://www.yonglo.com: 18 pagina's, 52 projecten, 35 koppelingen, 34 blogberichten en 10 help-artikelen. Per onderwerp staat dezelfde tekst ook in kleinere bestanden: llms-projecten.txt, llms-paginas.txt, llms-koppelingen.txt, llms-blog.txt, llms-blog-2.txt, llms-blog-3.txt, llms-helpdocs.txt (bijgewerkt op 2026-12-17). Overzicht met links: https://www.yonglo.com/llms.txt. Contact en offerte: https://www.yonglo.com/contact.
 
 ## Contact
 
@@ -3196,7 +3196,174 @@ Voordelen van een Make-Wix integratie via Yonglo:
 - Eerlijk advies over wanneer maatwerk beter is
 Automatiseer slim en overzichtelijk. Yonglo bouwt Make-scenario's die naadloos aansluiten op je Wix-website.
 
-## Blogberichten (33)
+## Blogberichten (34)
+
+### Hoe MCP je dagelijkse werk in Wix versnelt
+
+URL: https://www.yonglo.com/post/sneller-werken-met-mcp-wix-en-maatwerk
+Gepubliceerd: 2026-12-17
+Categorie: AI
+
+Hoe versnelt MCP (Model Context Protocol) je werk? Ontdek wat je vandaag al kunt met de standaard Wix MCP voor CMS-collecties én hoe een custom MCP bij Pawy het supportteam helpt.
+
+Veel bedrijven gebruiken inmiddels AI in hun dagelijkse werk. Meestal gaat dat nog via een losse chat: je plakt wat tekst of gegevens in ChatGPT of Claude, krijgt een antwoord terug en gaat daarna zelf in je eigen systemen op zoek naar de rest van de context om de actie uit te voeren.
+
+Dat helpt een beetje, maar de echte tijdwinst blijft liggen. In de praktijk kost niet het typen de meeste tijd, maar het uitzoeken: door klanthistories spitten, checken wat er precies is gebeurd en daarna de juiste wijziging doorvoeren.
+
+Dat is precies wat MCP (Model Context Protocol) verandert.
+
+In ons eerdere artikel over AI en Wix in 2026 noemden we de Wix MCP al als een van de interessantste ontwikkelingen van dit moment. In dit artikel laten we zien wat je vandaag al kunt met de standaard Wix MCP (bijvoorbeeld voor je CMS-collecties) en wanneer een custom MCP-server het verschil maakt voor je team.
+
+Om dat concreet te maken, nemen we je mee achter de schermen bij de custom MCP die we bouwden voor onze klant Pawy.
+
+##### Wat is MCP in gewone taal?
+
+MCP is een open standaard waarmee AI-tools zoals Claude, ChatGPT, Cursor of VS Code veilig kunnen verbinden met jouw website, software of interne systemen. In plaats van dat een AI alleen meedenkt vanaf de zijlijn, krijgt hij gecontroleerde tools om live de juiste gegevens op te halen, samen te vatten en acties voor te bereiden.
+
+Het grote voordeel is dat je niet vastzit aan één AI-leverancier. Je koppelt de server één keer, en je team gebruikt gewoon de AI-assistent waar zij het liefst mee werken.
+
+##### De standaard Wix MCP: direct sneller werken met je CMS-collecties
+
+Wix heeft een officiële MCP-server beschikbaar gemaakt. Je koppelt deze via één URL aan een AI-client (zoals Claude, Cursor of ChatGPT), logt in met je bestaande Wix-account en geeft toestemming. Je AI-assistent krijgt daarmee direct toegang tot de onderdelen van je Wix-omgeving waar jouw account rechten voor heeft.
+
+Voor veel ondernemers, marketeers en developers zit de snelste dagelijkse winst in Wix CMS-collecties.
+
+###### Wat verandert er in je CMS-workflow?
+
+Vrijwel elke professionele Wix-website draait op CMS-collecties: projecten, vacatures, producten, locaties, vastgoedobjecten, kennisbankartikelen of landingspagina’s. Normaal betekent het beheren daarvan veel handmatig klikwerk in het dashboard of gedoe met CSV-imports.
+
+Met de standaard Wix MCP stuur je dat aan in gewone taal:
+
+- Sneller content voorbereiden en bijwerken: nieuwe projecten, cases of vacatures direct in de juiste structuur klaarzetten, inclusief samenvattingen, categorieën en SEO-velden.
+- Overzicht en controle op grote collecties: in één vraag controleren welke items nog een meta-omschrijving, vertaling of afbeelding missen, zonder tientallen rijen handmatig na te lopen.
+- Slimmer structureren en bouwen: voor developers (zeker bij Wix Studio en headless setups) kan de AI live schema’s uitlezen, velden opzetten en direct de actuele Wix-documentatie raadplegen.
+- Verder dan alleen CMS: naast collecties werkt de Wix MCP ook samen met onder andere Wix eCommerce, Bookings, Events, Blog, CRM en formulieren.
+
+###### Wanneer heb je meer nodig dan de standaard Wix MCP?
+
+De standaard Wix MCP is ideaal zolang je werk zich vooral binnen Wix afspeelt. Maar bij bedrijven met een eigen platform, gekoppelde systemen (zoals abonnementen, vervoerders of social media) en specifieke bedrijfsregels wil je meer controle.
+
+Je wilt niet dat een AI losse API-calls doet, maar dat hij precies werkt volgens jullie eigen regels, rechten en goedkeuringsstappen, en alleen de informatie ophaalt die op dat moment echt nodig is.
+
+Precies daar komt een custom MCP-server in beeld.
+
+##### Praktijkvoorbeeld: een custom support-MCP voor Pawy
+
+Voor Pawy, een Zwitserse aanbieder van vers, geportioneerd honden- en kattenvoer op abonnementsbasis, zijn wij de vaste developmentpartner.
+
+Klanten bij Pawy hebben abonnementen per huisdier, met eigen recepten, portiegroottes, bezorgritmes, add-ons, facturen en leveringen via vervoerder Planzer (inclusief een “vóór 13:00”-optie).
+
+###### Waarom een MCP als er al een goed dashboard én een chat-AI zijn?
+
+Pawy had al een sterk backoffice-dashboard waarin het supportteam alles kon bekijken en aanpassen. Daarnaast gebruikt Pawy ook een klantgerichte chat-AI.
+
+Toch bleef er één duidelijke kans liggen: menselijk contact is voor Pawy ontzettend belangrijk. Een chat-AI is handig voor snelle standaardvragen, maar bij complexere vragen of situaties waar nuance bij komt kijken, wil je dat een medewerker zelf het gesprek voert.
+
+En precies bij die vragen zat het meeste uitzoekwerk. Ook met een goed dashboard moet je bij een lastige klantvraag vaak door de klanthistorie heen klikken (eerdere leveringen, aanpassingen aan het abonnement, betalingen en huisdierprofielen) om precies te verklaren wat er is gebeurd.
+
+Met de custom MCP draait dat om:
+
+- De AI haalt alleen de nodige gegevens op en geeft meteen een heldere samenvatting van wat er speelt.
+- In plaats van zelf de hele historie door te zoeken om iets te kunnen verklaren, brengt de AI de oorzaak direct naar boven.
+- De AI zet het antwoord of de benodigde wijziging alvast klaar, terwijl de medewerker bij complexe vragen gewoon nog een vervolgvraag kan stellen en zelf het persoonlijke contact met de klant houdt.
+
+###### Wat we bouwden
+
+We bouwden een custom remote MCP-server, direct bovenop het bestaande platform van Pawy, exclusief voor medewerkers.
+
+- Eén URL, elke AI: medewerkers voegen één URL toe in Claude, ChatGPT, Cursor of VS Code, loggen in met hun bestaande backoffice-account en klikken op Toestaan. Geen nieuwe wachtwoorden, geen extra accounts en geen lock-in op één AI-platform.
+- 43 gespecialiseerde tools: voor klantzoeken, account- en historie-inzicht, het dagelijkse leveringsoverzicht, alle supportacties (abonnementen, porties, leveringen, betalingen, huisdieren en accounts) en het opvolgen van Facebook- en Instagram-reacties.
+- Interactieve weergaves in de chat (MCP Apps): in AI-clients die dit ondersteunen, opent de MCP op verzoek een interactieve weergave direct in het gesprek, zoals een uitklapbaar leveringendashboard. In andere clients krijgt de medewerker gewoon dezelfde informatie als overzichtelijke tekst.
+
+De eerste versie ging eind november live. In de drie weken daarna hebben we de server zo’n twintig keer uitgebreid en verfijnd, direct op basis van wat het supportteam in de praktijk vroeg.
+
+##### Hoe dat er in de praktijk uitziet
+
+Een paar concrete voorbeelden van hoe een supportmedewerker nu met de MCP werkt:
+
+###### 1. Snel de oorzaak boven tafel bij een complexe klantvraag
+
+Een klant vraagt waarom het bedrag of de leverdatum van de laatste box anders is dan verwacht.
+
+In plaats van zelf alle eerdere bestellingen, receptwijzigingen en facturen na te lopen, stelt de medewerker de vraag direct aan de AI. Die pakt alleen de relevante gegevens erbij en geeft in één korte samenvatting de verklaring, bijvoorbeeld dat een portie-aanpassing voor één van de honden precies vóór de laatste factuurronde is ingegaan.
+
+Blijft er iets onduidelijk of wil de klant daarna meteen iets aanpassen? Dan stelt de medewerker direct een vervolgvraag in hetzelfde gesprek en laat de AI de gewenste wijziging alvast klaarzetten.
+
+###### 2. Een levering verzetten na een belletje of WhatsApp-bericht
+
+De medewerker typt: “Een klant stuurde een WhatsApp-bericht vanaf 079 123 45 67: ze wil haar volgende box een week later ontvangen.”
+
+- De AI zoekt de klant op. Het maakt niet uit hoe het telefoonnummer is geschreven (079…, +41 79…, met of zonder spaties), en hij herkent ook oudere nummers op eerdere bestellingen.
+- De AI bekijkt de lopende plannen, huisdieren en mogelijke nieuwe bezorgdagen.
+- De tool draait eerst in preview-modus: de server laat precies zien wat er verandert, zonder nog iets aan te passen.
+- De AI vat de wijziging kort samen en wacht op een expliciete “ja” van de medewerker.
+- Pas na akkoord wordt de wijziging doorgevoerd en vastgelegd op naam van die medewerker.
+
+###### 3. Ochtendcheck op de leveringen
+
+“Hoe lopen de leveringen van vandaag?”
+
+In één antwoord ziet support de aantallen per status en vervoerder, het bezorgpercentage, vertraagde “vóór 13:00”-leveringen, aanmeldproblemen bij de vervoerder en postcodegebieden waar vertraging zit, inclusief een geprioriteerde lijst van bestellingen die aandacht vragen met directe klant-ID’s om meteen door te pakken. Vraagt iemand om het dashboard, dan opent de interactieve weergave direct in de chat.
+
+###### 4. Onbeantwoorde Facebook- en Instagram-reacties wegwerken
+
+“Zijn er nog Instagram- of Facebook-reacties waar we niet op hebben geantwoord?”
+
+De AI zet alle openstaande threads op organische posts én advertenties onder elkaar, met de langst wachtende bovenaan en een directe link naar elke reactie. Samen met de medewerker stelt de AI een reactie op in de taal van de reageerder, en plaatst deze pas na expliciete goedkeuring.
+
+##### Drie lessen uit de praktijk: zo blijft AI betrouwbaar
+
+Een snelle AI-demo bouwen is makkelijk. Een MCP bouwen waar een echt team veilig dagelijks op kan draaien, vraagt om strakke keuzes aan de achterkant. Dit zijn de drie principes die voor ons het verschil maakten:
+
+###### 1. Laat de AI dezelfde voordeur gebruiken als je medewerkers
+
+Geef een AI nooit zomaar directe toegang tot je database of losse API’s.
+
+Bij Pawy bestaat elke klantactie (zoals een levering verzetten of recepten wijzigen) maar één keer, in een centraal commandosysteem. De klantaccountpagina, de backoffice, Intercom, geplande achtergrondtaken én de MCP lopen allemaal door precies diezelfde kern.
+
+Het resultaat:
+
+- De AI volgt automatisch exact dezelfde bedrijfsregels (prijzen, bezorgvensters, blokkades bij onbetaalde facturen).
+- Elke actie wordt centraal gelogd op naam van de ingelogde medewerker.
+- Een geautomatiseerde test bewaakt dat elke nieuwe backoffice-actie ook direct als MCP-tool beschikbaar is. De AI loopt dus nooit achter op het platform.
+
+###### 2. Menselijke controle afgedwongen door de server, niet alleen door de prompt
+
+Je kunt in een prompt schrijven: “Vraag altijd toestemming voordat je iets annuleert.” Maar als het om geld, opzeggingen of publieke reacties onder je merknaam gaat, is vertrouwen op een prompt niet genoeg.
+
+Daarom maakten we onderscheid tussen alledaagse wijzigingen en risicovolle acties (20 van de 43 tools, zoals wijzigingen aan prijzen, betalingen, adressen, annuleringen en publieke social-reacties):
+
+- Kleine wijzigingen (zoals een recept aanpassen, taal wijzigen of een huisdier hernoemen) mogen direct door, zodat niemand wordt vertraagd door onnodige klikken.
+- Risicovolle acties werken verplicht in twee stappen: eerst een preview (een echte dry-run zonder wijzigingen), daarna pas execute.
+- Bij de preview geeft de server een cryptografisch ondertekende bevestiging terug die gekoppeld is aan die specifieke actie, die klant, die medewerker en exact die parameters. De bevestiging is tijdelijk geldig en maar één keer te gebruiken.
+
+Een AI kán dus technisch gezien niet in één stap een abonnement opzeggen of geld verplaatsen, en kan ook niet het ene voorstellen en iets anders uitvoeren. Bestaande rolrechten gelden automatisch mee: bepaalde uitzonderingen (zoals een abonnement heractiveren ondanks openstaande facturen) blijven voorbehouden aan managers.
+
+###### 3. Ontwerp tools voor AI-agents, niet voor mensen
+
+Een AI gebruikt software anders dan een mens. In de praktijk leerden we een paar belangrijke spelregels:
+
+- Wees vergevingsgezind met invoer: accepteer telefoonnummers, ordernummers en e-mailadressen zoals mensen ze echt aanleveren.
+- Vertel waarom een zoekresultaat matcht: dan kan de AI bij twijfel doorvragen in plaats van gokken.
+- Geef foutmeldingen waar de AI zelf iets mee kan: geen vage foutcode, maar bruikbare context (zoals welke bezorgdagen wél mogelijk zijn), zodat de assistent zichzelf direct kan corrigeren.
+- Scheid data-tools van visuele dashboards: we splitsten het leveringsoverzicht in een data-tool en een dashboard-tool nadat we zagen dat AI-assistenten anders ongevraagd widgets openden bij simpele vragen.
+- Geef altijd directe links terug: zodat een medewerker een order of reactie met één klik kan controleren in het bronsysteem.
+- Gebruik de AI als feedbackkanaal: we instrueerden de assistent om eerlijk te zeggen wanneer iets nog niet met de tools kan, zodat het kan worden toegevoegd. Zo laat het dagelijks gebruik vanzelf zien welke tool als volgende het meeste oplevert.
+
+##### Standaard Wix MCP of een custom MCP: wat past bij jouw bedrijf?
+
+Twijfel je wat voor jouw organisatie logisch is? Dit is een handige vuistregel:
+
+- Start met de standaard Wix MCP als je vooral sneller wilt werken binnen Wix zelf: CMS-collecties beheren, content voorbereiden, productdata of SEO-velden bijwerken en slimmer doorontwikkelen op je Wix- of Wix Studio-site.
+- Kies voor een custom MCP-server als je team veel tijd kwijt is aan het uitzoeken van historie en context, je werkt met eigen bedrijfsregels of meerdere gekoppelde systemen, en menselijk contact, rechten en harde goedkeuringsstappen essentieel zijn.
+
+In beide gevallen geldt onze vaste regel: AI versnelt, maar beslist niet. AI haalt de juiste feiten naar boven en zet het werk klaar. Jouw team houdt het gesprek én de controle.
+
+##### Benieuwd wat MCP voor jouw workflow kan betekenen?
+
+Of je nu wilt ontdekken wat de standaard Wix MCP vandaag al voor je website en CMS-collecties kan doen, of nadenkt over een eigen MCP-koppeling op maat voor jouw team: we denken graag praktisch met je mee, zonder technisch jargon.
+
+Bekijk onze AI-oplossingen en API-koppelingen, of neem direct contact met ons op om eens vrijblijvend te sparren.
 
 ### Yonglo lanceert compleet vernieuwde website: van sterk idee naar krachtige website
 

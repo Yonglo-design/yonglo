@@ -1,0 +1,52 @@
+---
+// Engels blogbericht op /en/post/<naam>.
+// Zelfde opbouw als /post/<naam>, maar met Engelse berichten (language === "en") en Engelse interface/SEO.
+import { fetchWithAuth } from "@wix/sdk/context";
+import { tidy } from "../../../../assets/blog.js";
+import BlogPostPagina from "../../../components/BlogPostPagina.astro";
+
+const slug = Astro.params.slug;
+if (!slug) return Astro.redirect("/en/nieuws", 301);
+
+const forwardedUrl = Astro.request.headers.get("x-wix-forwarded-url");
+const pageUrl =
+  forwardedUrl && URL.canParse(forwardedUrl) && /^https?:$/.test(new URL(forwardedUrl).protocol)
+    ? forwardedUrl
+    : Astro.url.href;
+const origin = new URL(pageUrl).origin;
+
+async function wix(path: string, body?: unknown) {
+  const res = await fetchWithAuth(`https://www.wixapis.com${path}`, {
+    method: body ? "POST" : "GET",
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok) throw new Error(`Wix ${path}: ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+let post: any = null;
+let related: any[] = [];
+try {
+  const [found, catsRes] = await Promise.all([
+    wix("/blog/v3/posts/query", { query: { filter: { slug }, paging: { limit: 1 } }, fieldsets: ["RICH_CONTENT", "SEO"] }),
+    wix("/blog/v3/categories?paging.limit=100").catch(() => ({ categories: [] })),
+  ]);
+  const cats = Object.fromEntries((catsRes?.categories || []).map((c: any) => [c.id, c.label]));
+  const p = (found?.posts || []).find((x: any) => x.slug === slug);
+  if (p) {
+    if ((p.language || "nl") !== "en") return Astro.redirect(`/post/${encodeURIComponent(slug)}`, 301);
+    post = tidy(p, cats);
+    const list = await wix("/blog/v3/posts/query", {
+      query: { sort: [{ fieldName: "firstPublishedDate", order: "DESC" }], paging: { limit: 50 } },
+    }).catch(() => ({ posts: [] }));
+    const others = (list?.posts || []).filter((x: any) => x.slug !== slug && x.language === "en").map((x: any) => tidy(x, cats));
+    related = [...others.filter((o: any) => o.cat === post.cat), ...others.filter((o: any) => o.cat !== post.cat)].slice(0, 3);
+  }
+} catch (err) {
+  console.error(err);
+}
+
+if (!post) Astro.response.status = 404;
+---
+<BlogPostPagina lang="en" origin={origin} post={post} related={related} />

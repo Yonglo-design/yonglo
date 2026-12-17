@@ -2,7 +2,7 @@
 // gebruik opgehaald, dus nieuwe teksten zijn meteen vindbaar), de projecten, koppelingen en help docs uit het Wix CMS en de
 // blogberichten uit Wix Blog.
 const d = document;
-// Engelse website (/en/…): Engelse pagina's en projecten doorzoeken, Engelse teksten. Blogberichten zijn Nederlands.
+// Engelse website (/en/…): Engelse pagina's, projecten en blogberichten doorzoeken, Engelse teksten.
 const EN = d.documentElement.lang === "en";
 const T = (nl, en) => (EN ? en : nl);
 const PRE = EN ? "/en" : "";
@@ -113,7 +113,7 @@ function render() {
     (pg.length ? `<p class="srch-lab">${T("Pagina's", "Pages")}</p>${pg.map(item).join("")}` : "") +
     (kp.length ? `<p class="srch-lab">${T("Koppelingen", "Integrations")}</p>${kp.map(item).join("")}` : "") +
     (pj.length ? `<p class="srch-lab">${T("Projecten", "Projects")}</p>${pj.map(item).join("")}` : "") +
-    (nw.length ? `<p class="srch-lab">${T("Nieuws", "News (in Dutch)")}</p>${nw.map(item).join("")}` : "") +
+    (nw.length ? `<p class="srch-lab">${T("Nieuws", "News")}</p>${nw.map(item).join("")}` : "") +
     (hd.length ? `<p class="srch-lab">${T("Help docs van onze apps (Engels)", "Help docs for our apps")}</p>${hd.map(item).join("")}` : "");
 }
 

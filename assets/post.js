@@ -18,7 +18,7 @@
       navigator.clipboard.writeText(location.origin + location.pathname).then(function () {
         var t = document.querySelector(".toast");
         if (!t) return;
-        t.textContent = "Link gekopieerd";
+        t.textContent = document.documentElement.lang === "en" ? "Link copied" : "Link gekopieerd";
         t.classList.add("show");
         setTimeout(function () { t.classList.remove("show"); }, 3200);
       }).catch(function () {});

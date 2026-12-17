@@ -1,0 +1,232 @@
+---
+// Gedeelde weergave voor blogberichten op /post/<slug> (nl) en /en/post/<slug> (en).
+// Aangeroepen door src/pages/post/[slug].astro en src/pages/en/post/[slug].astro.
+import { tidy, renderContent, card, postUrl, wixImg, contentImg, clean, trimTo, fmtDate, ymd, catLabel } from "../../assets/blog.js";
+
+interface Props {
+  lang: "nl" | "en";
+  origin: string;
+  post: any;
+  related: any[];
+  seoConfig?: any;
+}
+
+const { lang, origin, post, related, seoConfig = null } = Astro.props;
+const EN = lang === "en";
+const T = (nl: string, en: string) => (EN ? en : nl);
+const PRE = EN ? "/en" : "";
+
+const r = post ? renderContent(post) : null;
+const url = post ? origin + postUrl(post, lang) : "";
+const tags = post ? (post.seoData?.tags || []).filter((t: any) => !t.disabled) : [];
+const seoMeta = (key: string) => tags.find((t: any) => t.type === "meta" && (t.props?.name === key || t.props?.property === key))?.props?.content || "";
+const customTitle = clean(tags.find((t: any) => t.type === "title")?.children || "");
+const baseTitle = post ? customTitle || post.title : T("Bericht niet gevonden", "Article not found");
+const docTitle = baseTitle.length <= 56 ? `${baseTitle} | Yonglo` : baseTitle;
+const desc = post ? trimTo(seoMeta("description") || post.excerpt || post.title, 158) : "";
+const ogImg = post?.cover ? wixImg(post.cover.id, 1200, 630) : "";
+const published = post?.firstPublishedDate;
+const modified = post?.lastPublishedDate || published;
+const norm = (t: string) => clean(t).toLowerCase().slice(0, 80);
+const dupLead = !!post?.excerpt && !!r?.firstText && norm(r.firstText).startsWith(norm(post.excerpt).replace(/…$/, "").slice(0, 60));
+const toc = r && r.toc.length >= 4 ? r.toc : [];
+const updated = post && ymd(modified) !== ymd(published);
+const relatedHtml = related.map((o, i) => card(o, i, { lang })).join("");
+
+const ORG = { "@type": "Organization", "@id": "https://www.yonglo.com/#organization", name: "Yonglo", url: "https://www.yonglo.com", logo: { "@type": "ImageObject", url: `${origin}/assets/yonglo-logo.png`, width: 512, height: 512 } };
+const ldJson = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
+const breadcrumb = post && {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${origin}${PRE || "/"}` },
+    { "@type": "ListItem", position: 2, name: T("Nieuws", "News"), item: `${origin}${PRE}/nieuws` },
+    { "@type": "ListItem", position: 3, name: post.title, item: url },
+  ],
+};
+const article = post && {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": `${url}#article`,
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  url,
+  headline: trimTo(post.title, 110),
+  description: desc,
+  ...(post.cover ? { image: [wixImg(post.cover.id, 1200, 630), wixImg(post.cover.id, 1200, 900), wixImg(post.cover.id, 1200, 1200)] } : {}),
+  datePublished: published,
+  dateModified: modified,
+  inLanguage: EN ? "en" : "nl-NL",
+  articleSection: catLabel(post.cat, lang),
+  wordCount: r!.words,
+  timeRequired: `PT${post.minutesToRead || 1}M`,
+  author: ORG,
+  publisher: ORG,
+  isPartOf: { "@type": "Blog", "@id": `${origin}${PRE}/nieuws#blog`, name: T("Yonglo nieuws", "Yonglo news"), url: `${origin}${PRE}/nieuws` },
+  ...(r!.videos.length ? {
+    video: r!.videos.map((v: any) => ({
+      "@type": "VideoObject", name: post.title, description: desc, thumbnailUrl: v.thumb, uploadDate: published,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+      ...(v.duration ? { duration: `PT${Math.round(v.duration)}S` } : {}),
+    })),
+  } : {}),
+};
+const own = ["Article", "BlogPosting", "NewsArticle", "Organization", "ImageObject", "WebPage", "BreadcrumbList", "WebSite"];
+const extraLd = tags
+  .filter((t: any) => t.type === "script" && /ld\+json/.test(t.props?.type || ""))
+  .map((t: any) => { try { return JSON.parse(t.children); } catch { return null; } })
+  .filter((j: any) => j && !own.includes(j["@type"]));
+const ownHead = !seoConfig;
+const wixSeoTags = (seoConfig?.tags || []).filter((t: any) => !t.disabled && ["title", "meta", "link", "script"].includes(t.type));
+const share = post ? { u: encodeURIComponent(url), t: encodeURIComponent(post.title) } : null;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{post && seoConfig && wixSeoTags.map((t: any) =>
+  t.type === "title" ? <title wix-seo-tags="true">{t.children}</title>
+  : t.type === "meta" ? <meta {...t.props} wix-seo-tags="true" />
+  : t.type === "link" ? <link {...t.props} wix-seo-tags="true" />
+  : <script {...t.props} wix-seo-tags="true" set:html={t.children || ""} />
+)}
+{(ownHead || !post) && <title data-eigen-seo>{docTitle}</title>}
+{post && ownHead && <>
+<meta name="description" content={desc} data-eigen-seo>
+<link rel="canonical" href={url} data-eigen-seo>
+<meta property="og:site_name" content="Yonglo">
+<meta property="og:locale" content={EN ? "en_GB" : "nl_NL"}>
+<meta property="og:type" content="article">
+<meta property="og:title" content={baseTitle}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={url}>
+{ogImg && <meta property="og:image" content={ogImg}>}
+{ogImg && <meta property="og:image:width" content="1200">}
+{ogImg && <meta property="og:image:height" content="630">}
+<meta name="twitter:card" content={ogImg ? "summary_large_image" : "summary"}>
+</>}
+{post && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">}
+{!post && <meta name="robots" content="noindex">}
+{post && ownHead && <meta property="article:published_time" content={published}>}
+{post && ownHead && <meta property="article:modified_time" content={modified}>}
+{post && <meta property="article:section" content={catLabel(post.cat, lang)}>}
+{post && ownHead && <script type="application/ld+json" set:html={ldJson(article)} />}
+{post && <script type="application/ld+json" set:html={ldJson(breadcrumb)} />}
+{ownHead && extraLd.map((j: any) => <script type="application/ld+json" set:html={ldJson(j)} />)}
+<meta name="theme-color" content="#0E0F1A">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+<link rel="preconnect" href="https://static.wixstatic.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/footer.css">
+<link rel="stylesheet" href="/assets/page.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Yonglo voor AI-assistenten (llms.txt)">
+</head>
+<body class="page-sub">
+<a class="skip" href="#main">{T("Naar inhoud", "Skip to content")}</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="hdr" id="top" data-header></header>
+<script is:inline src="/assets/header.js"></script>
+
+<main id="main">
+{post ? (
+<article class="post-article">
+<section class={`post-hero dark${post.cover ? "" : " no-img"}`}>
+  {post.cover && <figure class="post-banner" set:html={contentImg(post.cover.id, post.cover.w, post.cover.h, post.cover.alt, { eager: true, sizes: "100vw" })} />}
+  <div class="post-head">
+    <div class="blob b1"></div><div class="dots"></div>
+    <div class="wrap">
+      <nav class="crumbs" aria-label={T("Kruimelpad", "Breadcrumb")}><a href={PRE || "/"}>Home</a><span>/</span><a href={`${PRE}/nieuws`}>{T("Nieuws", "News")}</a><span>/</span><b>{trimTo(post.title, 48)}</b></nav>
+      <div class="nw-meta post-meta"><span class="cat">{catLabel(post.cat, lang)}</span><time datetime={ymd(published)}>{fmtDate(published, lang)}</time><span>{post.minutesToRead || 1} {T("min leestijd", "min read")}</span></div>
+      <h1>{post.title}</h1>
+      {post.excerpt && !dupLead && <p class="lead">{trimTo(post.excerpt, 260)}</p>}
+    </div>
+  </div>
+</section>
+<section class="light post-main">
+  <div class="wrap">
+    <div class="post-layout">
+      {toc.length > 0 && (
+        <nav class="post-toc" aria-labelledby="toc-t"><p class="eyebrow" id="toc-t">{T("In dit artikel", "In this article")}</p><ol>{toc.map((t: any) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>
+      )}
+      <div class="post-body" set:html={r!.html} />
+      <footer class="post-foot">
+        {updated && <p class="post-upd">{T("Bijgewerkt op", "Updated on")} <time datetime={ymd(modified)}>{fmtDate(modified, lang)}</time></p>}
+        <div class="post-share"><span>{T("Deel dit artikel", "Share this article")}</span>
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${share!.u}`} target="_blank" rel="noopener" aria-label={T("Deel op LinkedIn", "Share on LinkedIn")}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+          <a href={`https://wa.me/?text=${share!.t}%20${share!.u}`} target="_blank" rel="noopener" aria-label={T("Deel via WhatsApp", "Share via WhatsApp")}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+          <button type="button" class="post-copy" aria-label={T("Kopieer de link naar dit artikel", "Copy link to this article")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        </div>
+        <a class="btn btn-ghost" href={`${PRE}/nieuws`}><i class="arr">←</i> {T("Alle berichten", "All articles")}</a>
+      </footer>
+    </div>
+  </div>
+</section>
+</article>
+) : (
+<section class="post-hero dark no-img">
+  <div class="post-head">
+    <div class="blob b1"></div><div class="dots"></div>
+    <div class="wrap">
+      <nav class="crumbs" aria-label={T("Kruimelpad", "Breadcrumb")}><a href={PRE || "/"}>Home</a><span>/</span><a href={`${PRE}/nieuws`}>{T("Nieuws", "News")}</a></nav>
+      <h1>{EN ? <>This article does <em>not exist</em>.</> : <>Dit bericht bestaat <em>niet (meer)</em>.</>}</h1>
+      <p class="lead">{T("Misschien is het verplaatst. Bekijk alle berichten op de nieuwspagina.", "It may have been moved. Browse all articles on our news page.")}</p>
+      <p class="post-nf"><a class="btn btn-primary" href={`${PRE}/nieuws`}>{T("Naar alle berichten", "All articles")} <i class="arr">→</i></a></p>
+    </div>
+  </div>
+</section>
+)}
+
+{relatedHtml && (
+<section class="light nw-list post-related" aria-labelledby="rel-t">
+  <div class="wrap">
+    <h2 id="rel-t">{EN ? <>Read <em>more</em></> : <>Lees <em>ook</em></>}</h2>
+    <div class="nw-grid" set:html={relatedHtml} />
+  </div>
+</section>
+)}
+
+<!-- CONTACT -->
+<section class="contact light" id="contact">
+  <div class="cta-grad"></div>
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="rv">{EN ? <>Ready for a new project? Let's <em>connect</em>.</> : <>Klaar voor een nieuw project? Laten we <em>kennis</em> maken.</>}</h2>
+      <p class="rv">{T("Vertel ons wat je wilt bereiken. We geven vrijblijvend advies en laten zien hoe we jouw project kunnen aanpakken. Liever direct contact? App of bel ons.", "Tell us what you want to achieve. We'll give you honest advice and show how we'd approach your project. Prefer direct contact? Message or call us.")}</p>
+      <div class="direct rv">
+        <a href="mailto:contact@yonglo.com" class="dline copy" data-copy="contact@yonglo.com"><span>{T("E-mail", "Email")}</span><b>contact@yonglo.com</b></a>
+        <a href="tel:+31852033223" class="dline"><span>{T("Telefoon", "Phone")}</span><b>085 20 33 223</b></a>
+        <a href="https://wa.me/31638148565" class="dline" target="_blank" rel="noopener"><span>{T("Vrijblijvend advies", "Free advice")}</span><b>{T("App ons direct", "Message us on WhatsApp")}</b></a>
+      </div>
+    </div>
+    <form class="cform rv" data-subject={post ? `Contact via blog: ${post.title}` : "Contact via een blogbericht op yonglo.com"}>
+      <fieldset class="chips">
+        <legend>{T("Wat voor project heb je?", "What kind of project do you have?")}</legend>
+        <label><input type="radio" name="project" value="Website" checked><span>Website</span></label>
+        <label><input type="radio" name="project" value={T("Webshop", "Online store")}><span>{T("Webshop", "Online store")}</span></label>
+        <label><input type="radio" name="project" value="Branding"><span>Branding</span></label>
+        <label><input type="radio" name="project" value={T("Maatwerk / koppeling", "Custom / integration")}><span>{T("Maatwerk", "Custom")}</span></label>
+      </fieldset>
+      <label class="fl"><input type="text" name="naam" placeholder=" " required><span>{T("Wat is je naam?", "What is your name?")}</span></label>
+      <label class="fl"><input type="email" name="email" placeholder=" " required><span>{T("Hoe kunnen we je bereiken?", "How can we reach you?")}</span></label>
+      <label class="fl"><textarea name="bericht" rows="3" placeholder=" " required></textarea><span>{T("Vertel kort over je project", "Tell us briefly about your project")}</span></label>
+      <button class="btn btn-primary wide">{T("Maak een afspraak", "Book a call")} <i class="arr">→</i></button>
+      <p class="fnote">{T("Na het versturen nemen we zo snel mogelijk contact met je op.", "Once sent, we'll get back to you as soon as possible.")}</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fd" data-footer></footer>
+
+<div class="mobbar"><a href="tel:+31852033223">{T("Bel", "Call")}</a><a href="https://wa.me/31638148565" target="_blank" rel="noopener">WhatsApp</a><a href="#contact" class="hl">{T("Kennismaken", "Get in touch")}</a></div>
+<a href="https://wa.me/31638148565" class="float-wa" target="_blank" rel="noopener">{T("Vragen? App ons", "Questions? Message us")}</a>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script is:inline src="/assets/app.js?v=4" defer></script>
+<script is:inline src="/assets/footer.js" defer></script>
+<script is:inline src="/assets/post.js" defer></script>
+</body>
+</html>

@@ -151,7 +151,9 @@ op een Astro-site.
   (zoek naar `EN`). Projecten: het CMS heeft per tekstveld een Engels veld met "(EN)" erachter (bijv. "Intro (EN)");
   is dat leeg, dan toont de Engelse site de Nederlandse tekst. Projectpagina's staan ook op `/en/project/<slug>`
   (`src/pages/en/project/[slug].astro` is een kopie van de Nederlandse; pas ze samen aan).
-  Blogberichten zijn er alleen in het Nederlands. Elke pagina krijgt op de server een canonical en
+  Blogberichten: Nederlandse berichten (`language: "nl"`) staan op `/post/<slug>` (`src/pages/post/[slug].astro`) en op
+  `/nieuws` + de homepage; Engelse berichten (`language: "en"`) staan op `/en/post/<slug>` (`src/pages/en/post/[slug].astro`,
+  gedeelde opmaak in `src/components/BlogPostPagina.astro`) en op `/en/nieuws` + `/en`. Elke pagina krijgt op de server een canonical en
   taalversies (hreflang) mee (`src/paginas.ts`). De knop NL/EN in de header wisselt naar dezelfde pagina in de andere taal.
 - Werk direct op `main`. Pull voordat je begint, push na elke keer opslaan.
 - **Deelafbeeldingen** (het plaatje bij een gedeelde link op LinkedIn, WhatsApp enz.): elke gewone pagina heeft er

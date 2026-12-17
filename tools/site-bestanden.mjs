@@ -77,7 +77,7 @@ if (process.argv.includes("--na-build")) {
     "/help-docs/[app]", "/help-docs/[app]/[slug]", "/en/help-docs/[...pad]",
     "/wix-website/[slug]", "/wix-websites", "/wix-websites/[slug]", "/wix-expert/[slug]", "/wix-design-development", "/wix-design-development/[slug]",
     "/landing-europe/[...pad]", "/wix/[slug]", "/en/wix-website/[...pad]", "/en/wix-websites/[...pad]", "/en/wix-expert/[...pad]",
-    "/en/wix-design-development/[...pad]", "/projecten/[...pad]", "/en/projecten/[...pad]", "/blog/[...pad]", "/en/blog/[...pad]", "/en/post/[...pad]"];
+    "/en/wix-design-development/[...pad]", "/projecten/[...pad]", "/en/projecten/[...pad]", "/blog/[...pad]", "/en/blog/[...pad]", "/en/post", "/en/post/[slug]"];
   const list = (existsSync(built) ? JSON.parse(readFileSync(built, "utf8")) : []).filter((x) => !REDIRECTS.includes(x.path));
   const add = (path, lastmod = null) => {
     if (!list.some((x) => x.path === path)) list.push({ path, static: true });
@@ -199,6 +199,25 @@ if (process.argv.includes("--na-build")) {
     add("/wix-website");
     add("/wix-expert");
     console.log(`${r} regiopagina's toegevoegd aan de paginalijst.`);
+
+    // Engelse blogberichten (/en/post/<slug>): de blog-sitemap van Wix kent alleen /post/<slug>.
+    let eb = 0;
+    for (let offset = 0; offset < 1000; offset += 100) {
+      const res = await fetch("https://www.wixapis.com/blog/v3/posts/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: tok.access_token },
+        body: JSON.stringify({ query: { paging: { limit: 100, offset } } }),
+      });
+      if (!res.ok) throw new Error(`Wix Blog ${res.status}`);
+      const d = await res.json();
+      const batch = d.posts || [];
+      for (const p of batch) if (p.slug && p.language === "en") {
+        add(`/en/post/${encodeURIComponent(p.slug)}`, p.lastPublishedDate || p.firstPublishedDate || null);
+        eb++;
+      }
+      if (batch.length < 100) break;
+    }
+    if (eb) console.log(`${eb} Engelse blogberichten toegevoegd aan de paginalijst.`);
   } catch (err) {
     console.warn(`Let op: projecten, koppelingen of help docs konden niet aan de paginalijst worden toegevoegd (${err.message}). De site werkt wel.`);
   }

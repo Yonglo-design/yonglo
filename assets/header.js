@@ -120,11 +120,16 @@ const mob = document.getElementById('mobmenu');
 const norm = p => { p = p.split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '').replace(/^\/en(?=\/|$)/, ''); return !p || p === '/index' ? '/' : p; };
 const here = norm(location.pathname);
 
-// Taalknop: naar dezelfde pagina in de andere taal. Blogberichten zijn er alleen in het Nederlands,
-// dus vanaf een bericht gaat de Engelse knop naar het nieuwsoverzicht.
+// Taalknop: naar dezelfde pagina in de andere taal. Bij blogberichten hebben NL en EN vaak een eigen slug,
+// dus als de pagina geen alternate-link in de andere taal heeft, gaan we naar het nieuwsoverzicht.
 // Engelse pagina's zonder /en (help docs, Europese regiopagina's) hebben geen Nederlandse versie: NL gaat naar de homepage.
-const other = EN ? (location.pathname.startsWith('/en') ? here : '/') : (here.startsWith('/post/') ? '/en/nieuws' : here === '/' ? '/en' : '/en' + here);
-document.querySelectorAll('[data-lang-switch]').forEach(a => a.setAttribute('href', other + (EN || !here.startsWith('/post/') ? location.search : '')));
+const altLink = here.startsWith('/post/') && document.querySelector(`link[rel="alternate"][hreflang="${EN ? 'nl' : 'en'}"]`)?.getAttribute('href');
+const other = altLink
+  ? new URL(altLink, location.origin).pathname
+  : EN
+    ? (location.pathname.startsWith('/en') ? (here.startsWith('/post/') ? '/nieuws' : here) : '/')
+    : (here.startsWith('/post/') ? '/en/nieuws' : here === '/' ? '/en' : '/en' + here);
+document.querySelectorAll('[data-lang-switch]').forEach(a => a.setAttribute('href', other + (here.startsWith('/post/') ? '' : location.search)));
 const isHome = here === '/' || here === '/home-b';
 const SERVICES = ['webdesign', 'ecommerce', 'wix', 'seo', 'optimaal', 'branding', 'development', 'ai', 'api'].map(n => `/${n}`);
 const active = here.startsWith('/post/') ? '/nieuws' : here.startsWith('/project/') ? '/portfolio' : here; // blogberichten horen bij Nieuws, projecten bij Portfolio
@@ -158,13 +163,13 @@ document.addEventListener('DOMContentLoaded', () => {
 // Waarschuwing voor nep-e-mails uit naam van Yonglo: kleine melding linksonder (op mobiel boven de knoppenbalk),
 // met een link naar het blogartikel. Wie hem wegklikt, ziet hem 60 dagen niet (onthouden in de browser).
 // Tekst aanpassen? Hier. Niet op het artikel zelf. Weghalen: dit blok verwijderen.
-const SPAM_POST = '/post/hoe-herken-je-spam';
+const SPAM_POST = EN ? '/en/post/how-to-spot-fake-emails-from-yonglo' : '/post/hoe-herken-je-spam';
 const SPAM_KEY = 'yl-spam-melding';
 document.addEventListener('DOMContentLoaded', () => {
-  if (here === SPAM_POST) return;
+  if (here === '/post/hoe-herken-je-spam' || here === '/post/how-to-spot-fake-emails-from-yonglo') return;
   try { if (Date.now() - Number(localStorage.getItem(SPAM_KEY) || 0) < 60 * 864e5) return; } catch (e) {}
   const t = EN
-    ? { label: 'Warning', title: 'Watch out for fake emails', text: 'Scammers are sending emails in Yonglo’s name. We only email from addresses ending in <b>@yonglo.com</b>.', link: 'Read how to recognise fake emails (in Dutch)', close: 'Close warning' }
+    ? { label: 'Warning', title: 'Watch out for fake emails', text: 'Scammers are sending emails in Yonglo’s name. We only email from addresses ending in <b>@yonglo.com</b>.', link: 'Read how to recognise fake emails', close: 'Close warning' }
     : { label: 'Waarschuwing', title: 'Let op: nep-e-mails', text: 'Oplichters sturen e-mails uit naam van Yonglo. Wij mailen alleen vanaf adressen die eindigen op <b>@yonglo.com</b>.', link: 'Lees hoe je nep-e-mails herkent', close: 'Melding sluiten' };
   const css = document.createElement('style');
   css.textContent = `
@@ -187,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   box.setAttribute('role', 'note');
   box.setAttribute('aria-label', t.label);
   box.innerHTML = `<span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
-<div><strong>${t.title}</strong><p>${t.text}</p><a href="${SPAM_POST}"${EN ? ' hreflang="nl"' : ''}>${t.link} <span aria-hidden="true">→</span></a></div>
+<div><strong>${t.title}</strong><p>${t.text}</p><a href="${SPAM_POST}">${t.link} <span aria-hidden="true">→</span></a></div>
 <button type="button" aria-label="${t.close}">×</button>`;
   box.querySelector('button').addEventListener('click', () => {
     try { localStorage.setItem(SPAM_KEY, String(Date.now())); } catch (e) {}

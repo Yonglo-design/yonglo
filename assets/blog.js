@@ -5,10 +5,11 @@ import { wixApiRequest } from "./wix/wix-client.js";
 
 const LANG = "nl";
 const TZ = "Europe/Amsterdam";
-// Engelse website (/en/nieuws, /en): de berichten zelf blijven Nederlands, alleen de labels zijn Engels.
+// Taal van de huidige pagina in de browser (op de server via expliciete `lang`-parameter).
 const EN = () => typeof document !== "undefined" && document.documentElement.lang === "en";
+const isEn = (lang) => (lang ? lang === "en" : EN());
 const CAT_EN = { Projecten: "Projects" };
-export const catLabel = (c) => (EN() && CAT_EN[c]) || c;
+export const catLabel = (c, lang) => (isEn(lang) && CAT_EN[c]) || c;
 
 /* ------------------------------------------------------------ helpers */
 
@@ -23,10 +24,10 @@ export function trimTo(s, n) {
   return (sp > n * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,.;:–-]+$/, "") + "…";
 }
 
-export const fmtDate = (iso) => new Intl.DateTimeFormat(EN() ? "en-GB" : "nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: TZ }).format(new Date(iso));
+export const fmtDate = (iso, lang) => new Intl.DateTimeFormat(isEn(lang) ? "en-GB" : "nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: TZ }).format(new Date(iso));
 export const ymd = (iso) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: TZ }).format(new Date(iso));
 
-export const postUrl = (p) => `/post/${encodeURIComponent(p.slug)}`;
+export const postUrl = (p, lang) => `${isEn(lang ?? p?.language) ? "/en" : ""}/post/${encodeURIComponent(p.slug)}`;
 
 function slugify(s) {
   return clean(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
@@ -92,10 +93,11 @@ export function tidy(p, cats) {
   };
 }
 
-let listP = null;
-/** Alle gepubliceerde Nederlandse berichten, nieuwste eerst (zonder de volledige tekst). */
-export function fetchPosts() {
-  listP ||= (async () => {
+let allP = null;
+/** Alle gepubliceerde berichten in de gevraagde taal (standaard de taal van de pagina), nieuwste eerst. */
+export function fetchPosts(lang) {
+  const target = lang || (EN() ? "en" : LANG);
+  allP ||= (async () => {
     const cats = fetchCategories();
     const out = [];
     for (let offset = 0; offset < 1000; offset += 100) {
@@ -107,10 +109,10 @@ export function fetchPosts() {
       if (posts.length < 100) break;
     }
     const c = await cats;
-    return out.filter((p) => (p.language || LANG) === LANG && p.slug).map((p) => tidy(p, c));
+    return out.filter((p) => p.slug).map((p) => tidy(p, c));
   })();
-  listP.catch(() => { listP = null; });
-  return listP;
+  allP.catch(() => { allP = null; });
+  return allP.then((out) => out.filter((p) => (p.language || LANG) === target));
 }
 
 /** Eén bericht met volledige tekst en SEO-gegevens, of null als het niet (meer) bestaat. */
@@ -127,13 +129,15 @@ export async function fetchPost(slug) {
 
 /* ------------------------------------------------------------ links */
 
-// Links in berichten naar de oude Wix-pagina's van yonglo.com wijzen naar de nieuwe pagina's.
+// Links in berichten naar pagina's van yonglo.com wijzen naar relatieve interne adressen.
 const LINK_MAP = {
   "/": "/", "/contact": "/contact", "/over-yonglo": "/over-yonglo", "/portfolio": "/portfolio",
   "/projecten": "/portfolio", "/expertise": "/", "/service": "/", "/wix": "/wix", "/wix-studio": "/wix",
   "/wix-europe": "/wix", "/wix-development": "/development", "/wix-optimaal": "/optimaal",
   "/wix-seo": "/seo", "/wix-blog-schrijven": "/seo", "/wix-webshop": "/ecommerce",
-  "/nieuws": "/nieuws", "/blog": "/nieuws",
+  "/nieuws": "/nieuws", "/blog": "/nieuws", "/webdesign": "/webdesign", "/ecommerce": "/ecommerce",
+  "/development": "/development", "/branding": "/branding", "/seo": "/seo", "/optimaal": "/optimaal",
+  "/ai": "/ai", "/api": "/api",
 };
 
 function mapLink(raw) {
@@ -145,11 +149,14 @@ function mapLink(raw) {
   let u;
   try { u = new URL(url); } catch { return null; }
   if (/(^|\.)yonglo\.com$/i.test(u.hostname)) {
+    const pre = /^\/en(\/|$)/.test(u.pathname) ? "/en" : "";
     const p = (u.pathname.replace(/\/+$/, "") || "/").replace(/^\/(en|nl)(?=\/|$)/, "") || "/";
     const post = p.match(/^\/post\/([^/]+)$/);
-    if (post) return { href: `/post/${post[1]}${u.hash}`, ext: false };
-    if (LINK_MAP[p]) return { href: LINK_MAP[p] + u.hash, ext: false };
-    if (p.startsWith("/wix-koppeling")) return { href: "/api", ext: false };
+    if (post) return { href: `${pre}/post/${post[1]}${u.hash}`, ext: false };
+    const proj = p.match(/^\/project\/([^/]+)$/);
+    if (proj) return { href: `${pre}/project/${proj[1]}${u.hash}`, ext: false };
+    if (LINK_MAP[p]) return { href: `${pre}${LINK_MAP[p] === "/" && pre ? "" : LINK_MAP[p]}${u.hash}`, ext: false };
+    if (p.startsWith("/wix-koppeling")) return { href: `${pre}${p}${u.hash}`, ext: false };
     return { href: u.href, ext: true };
   }
   if (u.protocol === "http:") u.protocol = "https:";
@@ -271,18 +278,25 @@ export function renderContent(post) {
 
 /* ------------------------------------------------------------ kaarten */
 
-export function card(p, i = 0, { feat = false, h = "h3" } = {}) {
+export function card(p, i = 0, { feat = false, h = "h3", lang } = {}) {
+  const pageEn = isEn(lang);
+  const postLang = p.language || LANG;
+  const foreignNl = pageEn && postLang === "nl";
+  const l = pageEn ? "en" : "nl";
   const w = feat ? 1200 : 720, hh = feat ? 686 : 412;
   const ph = p.cover
     ? `<figure class="nw-ph"><img src="${esc(wixImg(p.cover.id, w, hh))}" alt="" width="${w}" height="${hh}"${feat ? "" : ' loading="lazy" decoding="async"'}></figure>`
     : `<figure class="nw-ph"></figure>`;
-  return `<a class="${feat ? "nw-feat" : "nw-card"} rv"${feat ? "" : ` style="--d:${((i % 3) * 0.06).toFixed(2)}s"`} href="${postUrl(p)}" data-cat="${esc(p.cat)}"${EN() ? ' hreflang="nl"' : ""}>
+  const more = pageEn
+    ? (feat ? "Read the article" : "Read more") + (foreignNl ? " (in Dutch)" : "")
+    : feat ? "Lees het artikel" : "Lees verder";
+  return `<a class="${feat ? "nw-feat" : "nw-card"} rv"${feat ? "" : ` style="--d:${((i % 3) * 0.06).toFixed(2)}s"`} href="${postUrl(p)}" data-cat="${esc(p.cat)}"${foreignNl ? ' hreflang="nl"' : ""}>
         ${ph}
         <div class="nw-body">
-          <div class="nw-meta"><span class="cat">${esc(catLabel(p.cat))}</span><time datetime="${ymd(p.firstPublishedDate)}">${fmtDate(p.firstPublishedDate)}</time></div>
-          <${h}${EN() ? ' lang="nl"' : ""}>${esc(p.title)}</${h}>
-          <p${EN() ? ' lang="nl"' : ""}>${esc(trimTo(p.excerpt, 200))}</p>
-          <span class="more">${EN() ? (feat ? "Read the article (in Dutch)" : "Read more (in Dutch)") : feat ? "Lees het artikel" : "Lees verder"} <i class="arr">→</i></span>
+          <div class="nw-meta"><span class="cat">${esc(catLabel(p.cat, l))}</span><time datetime="${ymd(p.firstPublishedDate)}">${fmtDate(p.firstPublishedDate, l)}</time></div>
+          <${h}${foreignNl ? ' lang="nl"' : ""}>${esc(p.title)}</${h}>
+          <p${foreignNl ? ' lang="nl"' : ""}>${esc(trimTo(p.excerpt, 200))}</p>
+          <span class="more">${more} <i class="arr">→</i></span>
         </div>
       </a>`;
 }
