@@ -177,3 +177,7 @@ op een Astro-site.
   `robots.txt` (bij Wix, aan te passen via de Robots Txt-API) verwijst naar beide sitemaps; zet ze allebei in Google Search Console.
 - **Homepage-hero**: de projectbeelden in de tegels zet de server al in de pagina (`src/hero-tegels.ts`, 5 minuten
   onthouden); lukt dat niet, dan vult `assets/hero-c.js` ze in de browser.
+- **Hero van `/api`** (3D-printplaat met Wix en acht systemen): de scène en de teksten bij de meetlijnen (NL en EN) staan in
+  `assets/api-hero.js`, het glas zelf in `assets/glas.js`, de opmaak in `assets/api-hero.css` en `assets/development.css`.
+  De logo's staan samen in `assets/api/logos.webp` (4 × 2 vakken van 256 px, in de volgorde van `SYSTEMS`).
+  `assets/hero/api-hub.webp` is de vaste afbeelding voor als 3D niet werkt; vervang die ook als de logo's of de scène veranderen.

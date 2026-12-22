@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="/assets/footer.css">
 <link rel="stylesheet" href="/assets/page.css">
 <link rel="stylesheet" href="/assets/koppeling.css">
+<link rel="stylesheet" href="/assets/development.css">
+<link rel="stylesheet" href="/assets/api-hero.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"API integrations","serviceType":"API integrations between Wix and accounting, real estate, payments and CRM","provider":{"@type":"ProfessionalService","name":"Yonglo","url":"https://www.yonglo.com"},"areaServed":["NL","BE"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.yonglo.com/"},{"@type":"ListItem","position":2,"name":"API integrations","item":"https://www.yonglo.com/wix-api"}]}]}</script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Yonglo for AI assistants (llms.txt)">
 </head>
@@ -27,34 +29,28 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero sub-hero dark">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <nav class="crumbs rv" aria-label="Breadcrumb"><a href="/en">Home</a><span>/</span><a href="/en#diensten">Services</a><span>/</span><b>API integrations</b></nav>
-      <p class="eyebrow rv">Smart API integrations</p>
-      <h1 class="split">API integrations. <em>Powerfully</em> better results.</h1>
-      <p class="lead rv" style="--d:.5s">Yonglo connects your website with powerful APIs and systems. For more automation, real-time data and a better customer experience.</p>
-      <div class="hero-btns rv" style="--d:.65s">
-        <a href="#contact" class="btn btn-primary">Book a meeting <i class="arr">→</i></a> <a href="#koppelingen" class="btn btn-ghost">See the integrations</a>
+<section class="hero dev-hero api-hero dark">
+  <div class="wrap">
+    <div class="dev-intro">
+      <div class="dev-copy">
+        <h1>API integrations. <em>Powerfully</em> better results.</h1>
+        <p class="lead">Yonglo connects your website with powerful APIs and systems. For more automation, real-time data and a better customer experience.</p>
+        <div class="dev-actions">
+          <a href="#contact" class="btn btn-primary">Book a meeting <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> <a href="#koppelingen" class="btn btn-ghost">See the integrations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <ul class="hero-ticks"><li>Connect with 1000+ apps and systems</li><li>Real-time data &amp; automation</li><li>Save time and increase your conversion</li></ul>
       </div>
-      <ul class="hero-ticks rv" style="--d:.8s"><li>Connect with 1000+ apps and systems</li><li>Real-time data &amp; automation</li><li>Save time and increase your conversion</li></ul>
-    </div>
-    <div class="build flow-wrap" aria-hidden="true">
-      <div class="flow">
-        <div class="fl-sys"><span class="fl-ico">W</span><div><b>Wix store</b><small>yourwebsite.com</small></div></div>
-        <div class="fl-pipe"><i></i><i></i><i></i><span>API</span></div>
-        <div class="fl-sys alt"><span class="fl-ico">€</span><div><b>Accounting</b><small>Moneybird · Exact</small></div></div>
-        <ul class="fl-log">
-          <li style="--t:1s"><b>✓</b> Order #1043 → invoice created</li>
-          <li style="--t:1.8s"><b>✓</b> Customer synced with CRM</li>
-          <li style="--t:2.6s"><b>✓</b> Inventory updated</li>
-          <li style="--t:3.4s"><b>✓</b> Payment received via Mollie</li>
-        </ul>
+      <div class="dev-art api-art">
+        <img src="/assets/hero/api-hub.webp" width="1280" height="1080" fetchpriority="high" alt="">
+        <canvas hidden tabindex="0" role="img" aria-label="3D model of Wix, connected to Moneybird, Exact, Mollie, HubSpot and more. Drag or use the arrow keys to rotate."></canvas>
+        <svg viewBox="0 0 640 540" fill="none" aria-hidden="true" translate="no">
+          <path class="dev-crosses" d="M40 172h12m-6-6v12m540 200h12m-6-6v12M300 22h12m-6-6v12m22 494h12m-6-6v12"/>
+          <g class="dev-trace api-label"><path d="M485 185.9L484 76H622"/><circle cx="485" cy="185.9" r="4"/><text x="622" y="46">Moneybird</text><text class="api-what" x="622" y="65">factuur aangemaakt</text></g>
+          <g class="dev-trace api-label"><path d="M187.9 149.5L156 76H10"/><circle cx="187.9" cy="149.5" r="4"/><text x="10" y="46">Mollie</text><text class="api-what" x="10" y="65">betaling ontvangen</text></g>
+          <g class="dev-trace api-label"><path d="M237 382.5L156 462H10"/><circle cx="237" cy="382.5" r="4"/><text x="10" y="486">e-Boekhouden</text><text class="api-what" x="10" y="505">omzet geboekt</text></g>
+          <g class="dev-trace api-label"><path d="M508.3 303.9L484 462H622"/><circle cx="508.3" cy="303.9" r="4"/><text x="622" y="486">Slack</text><text class="api-what" x="622" y="505">melding verstuurd</text></g>
+        </svg>
       </div>
-      <span class="chip c1">⇄ Real-time sync</span>
-      <span class="chip c2">⚙ Automation</span>
-      <span class="chip c3">✓ Secure</span>
     </div>
   </div>
 </section>
@@ -243,6 +239,7 @@
 <script src="/assets/app.js?v=4" defer></script>
 <script src="/assets/footer.js" defer></script>
 <script src="/assets/page.js" defer></script>
+<script type="module" src="/assets/api-hero.js"></script>
 <script type="module" src="/assets/koppelingen-lijst.js"></script>
 </body>
 </html>

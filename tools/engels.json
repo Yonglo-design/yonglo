@@ -1452,5 +1452,7 @@
  "3D-model van drie glasplaten. Sleep of gebruik de pijltjestoetsen om te draaien.": "3D model of three glass plates. Drag or use the arrow keys to rotate.",
  "{1}Wil je meer info? {2/}{/1} {3}Bekijk ons werk {4/}{/3}": "{1}Want more info? {2/}{/1} {3}See our work {4/}{/3}",
  "Meer informatie {1}→{/1}": "More information {1}→{/1}",
- "{1/} {2}Maak een afspraak {3}→{/3}{/2}": "{1/} {2}Book a meeting {3}→{/3}{/2}"
+ "{1/} {2}Maak een afspraak {3}→{/3}{/2}": "{1/} {2}Book a meeting {3}→{/3}{/2}",
+ "{1}Maak een afspraak {2/}{/1} {3}Bekijk de koppelingen {4/}{/3}": "{1}Book a meeting {2/}{/1} {3}See the integrations {4/}{/3}",
+ "3D-model van Wix, gekoppeld met onder andere Moneybird, Exact, Mollie en HubSpot. Sleep of gebruik de pijltjestoetsen om te draaien.": "3D model of Wix, connected to Moneybird, Exact, Mollie, HubSpot and more. Drag or use the arrow keys to rotate."
 }
