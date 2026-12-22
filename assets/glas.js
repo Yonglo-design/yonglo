@@ -24,7 +24,7 @@ in vec3 local, surface, eyePos;
 uniform mat3 view, model;
 uniform vec3 at, size;
 uniform vec2 round;
-uniform int kind;        // 0 = blauw glas met gravure, 1 = logo onder glas, 2 = printplaat, 3 = helder glas
+uniform int kind;        // 0 = blauw glas met gravure, 1 = logo onder glas, 2 = printplaat, 3 = helder glas, 4 = donker blokje dat kan oplichten
 uniform vec4 cell;       // uitsnede van het logo in de textuur
 uniform float glow;      // 0 – 1: oplichten bij een signaal
 uniform sampler2D map;
@@ -111,6 +111,10 @@ void main() {
     }
     face *= shade;
     face += vec3(.06,.28,.85)*wash*.8 + vec3(.75,.9,1.)*ink*min(lit*1.7,1.6);
+  } else if (kind == 4) {
+    face = mix(vec3(.02,.06,.27) + vec3(.03,.10,.30)*(halo*.5+sheen*.6), vec3(.80,.90,1.), glow*glow);
+    face += vec3(.10,.32,1.)*glow*(1.-glow)*1.8;
+    glass = mix(vec3(.01,.04,.24), vec3(.22,.45,1.), glow);
   } else {
     face = mix(vec3(.10,.25,.86),vec3(.45,.76,1.), .3+.18*u-.26*v+.25*sheen);
     face += vec3(.26,.32,.44)*halo;
@@ -257,6 +261,35 @@ const WIX = [
   'M81.7,4.6c0-0.2,0-0.4,0-0.7c0,0-3.5-0.1-5.5,0.9c-2,1-3,2.7-3.4,6.3c-0.1,0.4-0.1,0.8-0.1,1.2v41.5c0,0,3.3,0.4,5.5-0.7c2.8-1.4,3.5-2.8,3.5-9V14V4.6z',
   'M114.7,29.1l16.8-24.9c0,0-7.1-1.2-10.6,2c-2.2,2-4.7,5.7-4.7,5.7l-6.2,8.9c-0.3,0.5-0.7,1-1.3,1s-1-0.5-1.3-1l-6.2-8.9c0,0-2.5-3.7-4.7-5.7c-3.5-3.2-10.6-2-10.6-2l16.8,24.9L85.8,53.9c0,0,7.4,0.9,10.9-2.3c2.2-2,4.4-5.4,4.4-5.4l6.2-8.9c0.3-0.5,0.7-1,1.3-1s1,0.5,1.3,1l6.2,8.9c0,0,2.3,3.3,4.5,5.4c3.5,3.2,10.7,2.3,10.7,2.3L114.7,29.1z',
 ];
+
+/**
+ * De meetlijnen (.api-label) in het kader. Volgorde: rechtsboven, linksboven, linksonder, rechtsonder.
+ * point(corners) legt de lijn aan het hoekpunt dat het dichtst bij de tekst ligt.
+ */
+export const labels = art => [...art.querySelectorAll('.api-label')].map((group, side) => {
+  const dot = group.querySelector('circle'), line = group.querySelector('path');
+  const [name, what] = group.querySelectorAll('text');
+  const end = line.getAttribute('d').replace(/^M[^L]*/, '');   // het vaste deel, van de knik tot onder de tekst
+  const reach = ([x, y]) => (side % 3 ? -x : x) + (side < 2 ? -y : y)*.6;
+  let corner;
+  return {
+    write(a, b) { name.textContent = a; what.textContent = b; },
+    ping() {
+      group.classList.remove('is-new');
+      group.getBoundingClientRect();
+      group.classList.add('is-new');
+    },
+    point(corners) {
+      const best = corners.reduce((a, c, k) => reach(c) > reach(corners[a]) ? k : a, 0);
+      // Pas naar een andere hoek als die duidelijk beter uitkomt, zodat de lijn niet heen en weer springt.
+      if (corner == null || reach(corners[best]) > reach(corners[corner]) + 25) corner = best;
+      const [x, y] = corners[corner].map(v => v.toFixed(1));
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      line.setAttribute('d', `M${x} ${y}${end}`);
+    },
+  };
+});
 
 /**
  * Zet een scène in het kader `art` (met daarin een <canvas> en eventueel een <img> als vaste afbeelding).

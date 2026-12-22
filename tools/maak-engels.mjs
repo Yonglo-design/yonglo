@@ -167,12 +167,18 @@ function fixTags(html, page) {
   });
 }
 
+// Blogberichten waar een pagina naar linkt en die een Engelse versie met een eigen adres hebben.
+const BERICHTEN_EN = {
+  "post/sneller-werken-met-mcp-wix-en-maatwerk": "post/how-mcp-speeds-up-your-daily-work-in-wix",
+};
+
 export function enHref(href) {
   const m = href.match(/^\/([^?#]*)([?#].*)?$/);
   if (!m) return href;
   const path = m[1].replace(/\.html$/, "").replace(/\/$/, ""), rest = m[2] || "";
   if (path === "" || path === "index") return "/en" + rest;
   if (PAGE_NAMES.has(path)) return `/en/${path}${rest}`;
+  if (BERICHTEN_EN[path]) return `/en/${BERICHTEN_EN[path]}${rest}`;
   if (path.startsWith("project/") || path === "project") return `/en/${path}${rest}`;
   if (path.startsWith("wix-koppeling/") || path === "wix-koppeling") return `/en/${path}${rest}`;
   return href;

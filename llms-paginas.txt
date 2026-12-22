@@ -1330,13 +1330,11 @@ URL: https://www.yonglo.com/ai
 
 AI die werkt, resultaten die blijven. Yonglo zet AI in voor slimmere websites: content, chatbots, data & voorspellingen, automatisering en optimalisatie.
 
-Slimme technologie. Menselijke impact.
-
 #### AI die werkt. Resultaten die blijven.
 
 Wij zetten AI in om websites en online oplossingen slimmer te maken. Zo groeit jouw organisatie mee met de technologie van de toekomst.
 
-Ontdek onze aanpak → Maak een afspraak
+Maak een afspraak Ontdek onze aanpak
 
 - Slimmere processen en automatisering
 
@@ -1405,6 +1403,50 @@ AI-chatbots beantwoorden vragen 24/7 en verkorten de reactietijd. Je klanten wor
 ###### Betere beslissingen
 
 Voorspellende analyses geven inzicht en richting. Zo weet je waar de kansen liggen en stuur je gericht op groei.
+
+##### Laat AI in jouw systemen werken.
+
+MCP is een standaard waarmee je AI veilig verbindt met je eigen systemen. Wij bouwen een MCP-server op maat. Zo kan je team vanuit de chat klantgegevens opzoeken, vragen beantwoorden en bijvoorbeeld een levering verzetten.
+
+###### Je vertrouwde AI
+
+Je werkt in ChatGPT of Claude en logt in met je bestaande account.
+
+###### Jouw regels blijven gelden
+
+AI volgt je bedrijfsregels en mag alleen doen waar jij toestemming voor hebt.
+
+###### Jij geeft akkoord
+
+Bij risicovolle wijzigingen zie je eerst wat er verandert en geef je daarna zelf akkoord.
+
+Bespreek jouw koppeling → Lees meer over MCP
+
+Een medewerker vraagt op verzoek van Noor om een latere levering. AI controleert de bezorgdagen, toont de wijziging en voert die na akkoord uit op naam van de medewerker.
+
+###### Wanneer is de standaard Wix MCP genoeg?
+
+###### De standaard Wix MCP
+
+Werk je vooral in Wix? Dan heb je vaak genoeg aan de standaardkoppeling.
+
+- Vacatures en projecten bijwerken
+
+- Ontbrekende afbeeldingen en vertalingen opsporen
+
+- Werken met Wix Bookings en CRM
+
+Installeer de Wix MCP ↗
+
+###### Een MCP-server op maat
+
+Maatwerk past als je team in meerdere systemen werkt of specifieke bedrijfsregels moet volgen.
+
+- Gegevens uit je eigen platform ophalen
+
+- Abonnementen en leveringen aanpassen
+
+- Goedkeuring per actie regelen
 
 ##### Vraag het gewoon aan je eigen AI.
 

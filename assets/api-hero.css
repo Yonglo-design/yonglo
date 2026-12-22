@@ -1,4 +1,4 @@
-/* Hero van /api. De opbouw (tekst links, kader rechts) komt uit development.css. */
+/* Hero van /api en /ai. De opbouw (tekst links, kader rechts) komt uit development.css. */
 .api-hero { --code: "JetBrains Mono", monospace; }
 .api-hero .dev-intro { padding-bottom: 72px; }
 .api-hero .dev-copy .lead { text-wrap: pretty; }
@@ -6,6 +6,8 @@
 .api-label .api-what { fill: #93a5e0; font-size: 12.5px; }
 /* De twee rechter meetlijnen lijnen rechts uit. */
 .api-label:nth-of-type(3n + 1) text { text-anchor: end; }
+.api-label { transition: opacity .4s; }
+.api-label.is-dim { opacity: .42; }
 .api-label.is-new text { animation: api-new .6s var(--ease); }
 .api-label.is-new circle { animation: api-ping 1s ease-out; }
 @keyframes api-new { from { opacity: 0; transform: translateY(5px); } }

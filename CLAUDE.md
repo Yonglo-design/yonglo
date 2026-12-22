@@ -181,3 +181,7 @@ op een Astro-site.
   `assets/api-hero.js`, het glas zelf in `assets/glas.js`, de opmaak in `assets/api-hero.css` en `assets/development.css`.
   De logo's staan samen in `assets/api/logos.webp` (4 × 2 vakken van 256 px, in de volgorde van `SYSTEMS`).
   `assets/hero/api-hub.webp` is de vaste afbeelding voor als 3D niet werkt; vervang die ook als de logo's of de scène veranderen.
+- **Hero van `/ai`** (veld van glazen blokjes): vormen, scène en teksten bij de meetlijnen (EN in het script, NL in `ai.html`) staan in
+  `assets/ai-hero.js`; glas en opmaak deelt hij met `/api`. Vaste afbeelding: `assets/hero/ai-blokjes.webp`.
+  De sectie over MCP-servers op `/ai` heeft haar opmaak in `assets/mcp.css`. Linkt een pagina naar een blogbericht met een
+  Engelse versie op een ander adres, zet dat dan in `BERICHTEN_EN` in `tools/maak-engels.mjs`.

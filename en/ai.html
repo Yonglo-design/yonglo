@@ -13,6 +13,9 @@
 <link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="stylesheet" href="/assets/footer.css">
 <link rel="stylesheet" href="/assets/page.css">
+<link rel="stylesheet" href="/assets/development.css">
+<link rel="stylesheet" href="/assets/api-hero.css">
+<link rel="stylesheet" href="/assets/mcp.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"AI solutions","serviceType":"AI chatbots, AI content, automation and data analysis for websites","provider":{"@type":"ProfessionalService","name":"Yonglo","url":"https://www.yonglo.com"},"areaServed":["NL","BE"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.yonglo.com/"},{"@type":"ListItem","position":2,"name":"AI solutions","item":"https://www.yonglo.com/en/ai"}]}]}</script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Yonglo for AI assistants (llms.txt)">
 </head>
@@ -26,33 +29,28 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero sub-hero dark">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <nav class="crumbs rv" aria-label="Breadcrumb"><a href="/en">Home</a><span>/</span><a href="/en#diensten">Services</a><span>/</span><b>AI solutions</b></nav>
-      <p class="eyebrow rv">Smart technology. Human impact.</p>
-      <h1 class="split">AI that works. <em>Results</em> that last.</h1>
-      <p class="lead rv" style="--d:.5s">We use AI to make websites and online solutions smarter. That way your organisation grows with the technology of the future.</p>
-      <div class="hero-btns rv" style="--d:.65s">
-        <a href="#aanpak" class="btn btn-primary">Discover our approach <i class="arr">→</i></a> <a href="#contact" class="btn btn-ghost">Book a meeting</a>
-      </div>
-      <ul class="hero-ticks rv" style="--d:.8s"><li>Smarter processes and automation</li><li>Better user experiences and conversion</li><li>Data-driven decisions and optimisation</li><li>Secure, reliable and transparent</li></ul>
-    </div>
-    <div class="build ai-wrap" aria-hidden="true">
-      <div class="ai-chat">
-        <div class="ai-top"><span class="ai-orb"></span><div><b>Yonglo AI assistant</b><small>● Online</small></div></div>
-        <div class="ai-msgs">
-          <p class="m u" style="--t:.6s">Can you make my online store smarter?</p>
-          <p class="m typing" style="--t:1.4s"><i></i><i></i><i></i></p>
-          <p class="m a" style="--t:2.4s">Absolutely! With AI product recommendations, a 24/7 chatbot and automatic order follow-up. ✦</p>
-          <p class="m u" style="--t:3.6s">What does that deliver?</p>
-          <p class="m a res" style="--t:4.4s"><b>More</b> conversion · <b>faster</b> service</p>
+<section class="hero dev-hero api-hero dark">
+  <div class="wrap">
+    <div class="dev-intro">
+      <div class="dev-copy">
+        <h1>AI that works. <em>Results</em> that last.</h1>
+        <p class="lead">We use AI to make websites and online solutions smarter. That way your organisation grows with the technology of the future.</p>
+        <div class="dev-actions">
+          <a href="#contact" class="btn btn-primary">Book a meeting <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> <a href="#aanpak" class="btn btn-ghost">Discover our approach <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
+        <ul class="hero-ticks"><li>Smarter processes and automation</li><li>Better user experiences and conversion</li><li>Data-driven decisions and optimisation</li><li>Secure, reliable and transparent</li></ul>
       </div>
-      <span class="chip c1">✦ 24/7 assistant</span>
-      <span class="chip c2">↑ Higher conversion</span>
-      <span class="chip c3">⚙ Automation</span>
+      <div class="dev-art ai-art">
+        <img src="/assets/hero/ai-blokjes.webp" width="1280" height="1080" fetchpriority="high" alt="">
+        <canvas hidden tabindex="0" role="img" aria-label="A field of glass 3D cubes that keeps forming a new shape: a chat bubble, text, a check mark and a chart. Drag or use the arrow keys to rotate."></canvas>
+        <svg viewBox="0 0 640 540" fill="none" aria-hidden="true" translate="no">
+          <path class="dev-crosses" d="M40 172h12m-6-6v12m540 200h12m-6-6v12M300 22h12m-6-6v12m22 494h12m-6-6v12"/>
+          <g class="dev-trace api-label"><path d="M426.4 120.9L484 76H622"/><circle cx="426.4" cy="120.9" r="4"/><text x="622" y="46">Assistent</text><text class="api-what" x="622" y="65">vragen beantwoorden</text></g>
+          <g class="dev-trace api-label is-dim"><path d="M144.7 175.5L156 76H10"/><circle cx="144.7" cy="175.5" r="4"/><text x="10" y="46">Content</text><text class="api-what" x="10" y="65">teksten schrijven</text></g>
+          <g class="dev-trace api-label is-dim"><path d="M213.6 410.4L156 462H10"/><circle cx="213.6" cy="410.4" r="4"/><text x="10" y="486">Automatisering</text><text class="api-what" x="10" y="505">taken afronden</text></g>
+          <g class="dev-trace api-label is-dim"><path d="M495.3 350.0L484 462H622"/><circle cx="495.3" cy="350.0" r="4"/><text x="622" y="486">Data</text><text class="api-what" x="622" y="505">kansen vinden</text></g>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
@@ -143,6 +141,61 @@
   </div>
 </section>
 
+<!-- MCP -->
+<section class="mcp dark" id="mcp">
+  <div class="wrap">
+    <div class="mcp-grid">
+      <div class="mcp-copy">
+        <h2 class="rv">Put AI to <em>work</em> in your systems.</h2>
+        <p class="mcp-lead rv">MCP is a standard that lets AI connect securely to your systems. We build a custom MCP server so your team can look up customer details, answer questions and reschedule deliveries right from the chat.</p>
+        <ul class="mcp-points">
+          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 5.2 3.8 8.100 9 9-5.200.9-8.100 3.800-9 9-.9-5.200-3.800-8.100-9-9 5.200-.9 8.100-3.800 9-9z"/></svg><div><h3>Your usual AI assistant</h3><p>Keep using ChatGPT or Claude and sign in with your existing account.</p></div></li>
+          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 8.300-8 9-4.600-.7-8-4.500-8-9V6z"/><path d="M9 11h6M9 14.500h4"/></svg><div><h3>Your rules still apply</h3><p>AI follows your business rules and can only do what your account allows.</p></div></li>
+          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11v1a9 9 0 1 1-5.300-8.200"/><path d="m8.500 11.500 3 3L21 5"/></svg><div><h3>You approve changes</h3><p>For sensitive actions, you see exactly what will change before you give the go-ahead.</p></div></li>
+        </ul>
+        <div class="mcp-actions rv">
+          <a href="#contact" class="btn btn-primary">Discuss your integration <i class="arr">→</i></a> <a href="/en/post/how-mcp-speeds-up-your-daily-work-in-wix" class="btn btn-ghost">Read more about MCP</a>
+        </div>
+      </div>
+      <figure class="mcp-demo rv">
+        <figcaption class="sr-only">A support agent asks to reschedule Noor’s delivery. AI checks available dates, previews the change and, once approved, reschedules the delivery and logs it under the agent’s name.</figcaption>
+        <div class="mcp-chat" aria-hidden="true">
+          <p class="mcp-user" style="--t:.3s">Noor just asked on WhatsApp if her next box could arrive a week later.</p>
+          <ul class="mcp-calls" style="--t:1.2s">
+            <li style="--t:1.4s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Finding customer</li>
+            <li style="--t:2.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Checking subscription</li>
+            <li style="--t:2.8s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Checking available delivery dates</li>
+          </ul>
+          <p class="mcp-ai" style="--t:3.7s">That works. Shall I move the delivery back a week?</p>
+          <div class="mcp-card" style="--t:4.3s">
+            <b>Noor’s delivery</b>
+            <dl><div><dt>Current delivery date</dt><dd>Tuesday 9 June</dd></div><div><dt>New delivery date</dt><dd>Tuesday 16 June</dd></div></dl>
+            <p>Nothing has changed yet.</p>
+            <div class="mcp-btns"><span>Reschedule delivery</span><span>Cancel</span></div>
+          </div>
+          <p class="mcp-ai mcp-done" style="--t:7.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Delivery rescheduled. The change has been logged under your name.</span></p>
+        </div>
+      </figure>
+    </div>
+
+    <div class="mcp-compare">
+      <h3 class="mcp-q rv">When is the standard Wix MCP enough?</h3>
+      <article class="mcp-type rv">
+        <h4>The standard Wix MCP</h4>
+        <p>If most of your work happens in Wix, the standard connection may be all you need.</p>
+        <ul><li>Update job listings and projects</li><li>Find missing images and translations</li><li>Work with Wix Bookings and CRM</li></ul>
+        <a href="https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp" class="btn btn-ghost" target="_blank" rel="noopener">Install the Wix MCP <i class="arr">↗</i></a>
+      </article>
+      <article class="mcp-type is-custom rv" style="--d:.08s">
+        <h4>A custom MCP server</h4>
+        <p>A custom server makes sense when your team works across systems or follows specific business rules.</p>
+        <ul><li>Retrieve data from your own platform</li><li>Manage subscriptions and deliveries</li><li>Set approval requirements for individual actions</li></ul>
+        <a href="#contact" class="btn btn-primary">Get in touch <i class="arr">→</i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- VRAAG HET JE AI -->
 <section class="light askai" id="vraag-je-ai" data-vraag>
   <div class="wrap askai-grid">
@@ -187,6 +240,7 @@
         <label><input type="radio" name="wens" value="Content &amp; creation"><span>Content</span></label>
         <label><input type="radio" name="wens" value="Automation"><span>Automation</span></label>
         <label><input type="radio" name="wens" value="Data &amp; insight"><span>Data &amp; insight</span></label>
+        <label><input type="radio" name="wens" value="MCP integration"><span>MCP integration</span></label>
       </fieldset>
       <label class="fl"><input type="text" name="naam" placeholder=" " required><span>What is your name?</span></label>
       <label class="fl"><input type="email" name="email" placeholder=" " required><span>How can we reach you?</span></label>
@@ -209,5 +263,6 @@
 <script src="/assets/vraag-ai.js" defer></script>
 <script src="/assets/footer.js" defer></script>
 <script src="/assets/page.js" defer></script>
+<script type="module" src="/assets/ai-hero.js"></script>
 </body>
 </html>
